@@ -1,0 +1,1563 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=26mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Times New Roman}
+\setmathfont{XITSMath-Regular.otf}
+\setmathfont[version=bold]{XITSMath-Bold.otf}
+\usepackage{enumitem,titlesec}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Cayley targets and induced-Sidorenko bigraphs},pdfauthor={Zirun Nie},pdflang={en}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6bp}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=2pt,topsep=4pt}
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\titleformat{\section}{\bfseries\fontsize{15bp}{19bp}\selectfont}{\thesection.}{.5em}{}
+\titleformat{\subsection}{\bfseries\fontsize{13bp}{19bp}\selectfont}{\thesubsection.}{.5em}{}
+\titlespacing*{\section}{0pt}{12pt}{4pt}
+\titlespacing*{\subsection}{0pt}{7pt}{2pt}
+\newtheoremstyle{main}{5pt}{5pt}{\itshape}{}{\bfseries}{.}{.5em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\F}{\mathbb F}
+\newcommand{\B}{\mathcal B}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\begin{document}
+\begin{center}
+{\bfseries\fontsize{18bp}{22bp}\selectfont Cayley targets and induced-Sidorenko bigraphs\par}
+\vspace{4pt}
+{\bfseries\fontsize{14bp}{18bp}\selectfont Zirun Nie}\\
+Qiuzhen College, Tsinghua University\\[5pt]
+Version 1.0, 31 December 2026
+\end{center}
+\textbf{Abstract.}
+We prove that homomorphism densities into cubelike graphs distinguish exactly the cycle matroids of the source graphs. Allowing Cayley targets on two-step nilpotent $2$-groups of exponent at most four distinguishes the edge count and the multiset of cyclic blocks up to isomorphism. This gives the full distinguishing power of vertex-transitive targets. In both cases the distinct functions are linearly independent.
+
+We also answer Coregliano's extremal question for induced-Sidorenko bigraphs by a single step averaging test on finite regular targets. If a path of at least two bridges joins two nontrivial bridgeless components, with all internal vertices of degree two, the path must have even length and the two components must be isomorphic with their attachment vertices marked. We classify all bigraphs of cycle rank at most two and give a decision procedure for arbitrary bigraph forests with any number of equal-length cycles attached at vertices on one side. A polynomial-size linear program decides domination for each pair in this family. For copies joined by paths we give an equivalent criterion by random maps under a rooted monotonicity hypothesis. We classify monotonicity at a terminal of every theta graph. For the three-step walk density, weighting its $b$th power by the original kernel increases the integral weakly for all targets exactly when $b\in\{1,2,3,4\}$ among positive integers.
+
+\section{Homomorphism densities and two classes of targets}
+
+All graphs are finite and simple. A bigraph is a bipartite graph with two named parts. For a graph $F$ and a symmetric bounded measurable kernel $W$ on a probability space put
+\[
+ t(F,W)=\E\prod_{uv\in E(F)}W(X_u,X_v),
+\]
+where the variables are independent with the given law. For a bigraph use separate probability spaces for the two parts and order every edge from the left part to the right. In this case no symmetry of $W$ is required. A finite target denotes its adjacency matrix with uniform probability on the vertices, or on each part in the bigraph case. Thus $t(F,G)$ is the probability that a uniformly random map respecting the specified parts preserves edges.
+
+A \emph{cyclic block} is a maximal two-vertex-connected subgraph with at least three vertices. Write $\B(F)$ for the multiset of cyclic blocks up to isomorphism, preserving the parts for bigraphs. A bridge is an edge whose deletion increases the number of components. Bridges and isolated vertices are excluded from $\B(F)$. Write $M(F)$ for the cycle matroid, whose elements are the edges and whose circuits are the simple cycles. A matroid isomorphism here is a bijection of edges carrying the family of simple cycles onto the other such family.
+
+Given a finite group $\Gamma$ and $D\subseteq\Gamma$, a Cayley target joins $g$ to $h$ when $g^{-1}h\in D$. For ordinary graphs require $D=D^{-1}$ and $1\notin D$. For bigraphs take two copies of $\Gamma$ and allow arbitrary $D$. A cubelike graph is an ordinary Cayley graph on an elementary abelian $2$-group.
+
+\begin{theorem}\label{thm:main}
+Consider the source functions $G\mapsto t(F,G)$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item On cubelike targets the functions for ordinary graphs are classified by $M(F)$. The same classification holds on all generously transitive targets.
+\item On Cayley targets on groups of nilpotency class at most two and exponent dividing four, the functions are classified by the pair $(|E(F)|,\B(F))$. The same classification holds on all vertex-transitive targets. This assertion also holds for bigraphs, with transitivity required on each part.
+\end{enumerate}
+In each assertion, equal data give identical functions and the functions indexed by distinct data are linearly independent.
+\end{theorem}
+
+A target is generously transitive if every two vertices can be interchanged by an automorphism. De la Harpe and Jaeger \cite{hj} proved the cycle-matroid invariance for such targets. Goodall, Regts and Vena \cite[Theorem~1.2]{grv} characterized the targets yielding that invariance. Their normalization divides the homomorphism count by $|V(G)|^{c(F)}$, where $c(F)$ counts components. The difference in the exponents is $|V(F)|-c(F)$, the rank of the matroid. In the language of right homomorphism profiles \cite{ggn}, Theorem~\ref{thm:main} determines which \emph{sources} can be distinguished when the targets vary. It gives a small class of groups sufficient in each case.
+
+For example, subdivide one edge of $K_{2,3}$ and mark its original endpoints, of degrees two and three. Glue two copies at both marked vertices, either matching the degrees or crossing them. This Whitney switch preserves the cycles as edge sets. Each graph is a single cyclic block, but the glued vertices have degrees four and six in one graph and five and five in the other. Our proof assigns a group element to each source edge. Taking a parity vector detects exactly the cycle-space constraint. A second coordinate records whether the occurrences of two vertex symbols interlace, which recovers the order in which the edges run around each cycle.
+
+For the second part of the paper let $P$ be a bounded nonnegative kernel with both marginals one. This means $\int P(x,y)\,d\nu(y)=1$ for almost every $x$, and similarly on the other side. We call such kernels normalized. Following Coregliano \cite[Section~2.3]{core}, a bigraph $H$ is \emph{induced-Sidorenko} if
+\[
+ t(H,P)\ge t(H[S],P)
+ \qquad(S\subseteq V(H))
+\]
+for all normalized kernels $P$. Here $H[S]$ is the induced subgraph and an empty edge product equals one. Section~\ref{sec:step} answers the induced-Sidorenko part of the extremal question in \cite[Section~7, p.~38]{core}. The other part concerns the left weak Hölder property, treated separately in \cite{left}.
+
+The difference between transitive and general normalized targets is essential here. Splitting a graph at a cut vertex factors its density on transitive targets. In particular, joining two cycles by a path of any positive length leaves their product unchanged on normalized transitive targets. General normalized kernels detect even the attachment vertices. We prove the following obstruction by adding a centered Cayley kernel within the cells of an arbitrary weighted target.
+
+\begin{theorem}\label{thm:bridge}
+Let a connected bigraph $H$ contain a path of $h\ge2$ bridges whose internal vertices have degree two. Delete the internal vertices and let $F,G$ be the two remaining components rooted at the endpoints of the path. In each remove all bridges and let $F_0,G_0$ denote the components containing the roots. Suppose both contain an edge. If $H$ is induced-Sidorenko, then $h$ is even and $F_0,G_0$ are isomorphic by a part-preserving isomorphism taking root to root.
+\end{theorem}
+
+For instance, join two cycles of lengths $2s,2t$ by such a path. The condition becomes $h$ even and $s=t$. We show that this is also sufficient. For three parallel paths of odd lengths, a different obstruction appears. The two largest lengths must coincide. A product of independent sign coordinates makes the two shorter paths concentrate on a region where the longest path contributes less than one. Together these results give a complete classification for cycle rank at most two in Section~\ref{sec:classification}.
+
+Finally, consider a bigraph forest $T$. At each left vertex attach an arbitrary number of cycles of length $2j$ by identifying one point of each cycle with the vertex. All other cycle vertices are new. The next conclusion follows from Theorem~\ref{thm:decor} and Corollary~\ref{cor:decor}, which also allow a collection of theta graphs in place of the cycle. Theorem~\ref{thm:layers} extends the test to attachments made by identifying the leaves of a tree with a prescribed branching number at each level.
+\begin{theorem}\label{intro:lp}
+For a fixed common cycle length the induced-Sidorenko property is decidable for this family, with no bound on cycle rank. For any two members $H,G$ with the same cycle length a polynomial-size linear program decides whether $t(H,P)\ge t(G,P)$ for all normalized kernels.
+\end{theorem}
+
+The forest left after removing the attached cycles always has density one. The cycles, however, contribute weights at its vertices. These weights depend on the same kernel as the forest. We derive sharp lower bounds on their logarithms by using conditional entropy along paths, then show how to increase them independently without changing any transition between the cells of the target.
+
+For copies of a bridgeless bigraph joined at their roots by paths of even lengths, the criterion in Theorem~\ref{thm:walkmaps} has a direct combinatorial form. One maps the connecting tree at random to each of its subtrees, controlling the expected number of preimages at each vertex and the expected number of traversals of each path segment. Corollary~\ref{cor:joinapplication} states the precise hypotheses. In particular, changing a common even joining length to any other common even length leaves the criterion unchanged. When lengths differ, retaining just the paths below any fixed length gives components that must be mutually isomorphic with all lengths preserved.
+
+Two further results concern the distinction between rooted and unrooted comparisons. Theorem~\ref{thm:terminal} determines for every theta graph when its rooted density at either terminal dominates every induced subgraph retaining that terminal, pointwise in the root state. For the integrated comparison, Theorems~\ref{thm:posodd} and~\ref{thm:many} give, in particular, a sharp moment inequality. Writing $P_3=PP^\top P$ for the kernel of the three-step walk, for positive integers $b$ we have
+\[
+ \int P(x,y)P_3(x,y)^b\,d\mu(x)d\nu(y)
+ \ \ge\ \int P_3(x,y)^b\,d\mu(x)d\nu(y)
+ \quad\text{for every normalized }P
+\]
+exactly when $b\le4$. Both a reflected walk and a conditional entropy bound on one of its edges enter the proof. The same comparison with other odd walk lengths yields new cases of induced domination and explicit obstructions. The classification for unrooted theta graphs with a unique shorter odd path remains incomplete.
+
+
+\section{Recovery of cycles and blocks}\label{sec:cayley}
+
+Write $\beta(F)=|E(F)|-|V(F)|+c(F)$ for the cycle rank. It is the dimension of the binary cycle space, the subsets of edges with even degree at every vertex, under symmetric difference. The minimal nonempty elements under inclusion are exactly the simple cycles.
+
+\begin{lemma}\label{lem:coverage}
+Fix a source with $m$ edges. In a group choose $m$ distinct connection elements for bigraphs, or $m$ disjoint inverse pairs of nonidentity elements for ordinary graphs, allowing singleton pairs. For $J\subseteq[m]$ let $G_J$ keep the elements or pairs indexed by $J$. For any source $H$ with at most $m$ edges the alternating sum
+\[
+ \sum_{J\subseteq[m]}(-1)^{m-|J|}t(H,G_J)
+\]
+is the probability that a random vertex map sends the edges bijectively onto the $m$ connection labels. In particular, sources with fewer edges contribute zero.
+\end{lemma}
+\begin{proof}
+A map using an unavailable difference contributes zero. For any other map the summation over supersets of its used labels cancels unless every label occurs.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}\textup{(i)}]
+The forward invariance on generously transitive targets follows from \cite[Theorem~1.2]{grv}. Every cubelike graph has this symmetry by translation. For the converse suppose a nontrivial linear relation holds on all cubelike graphs, with one representative of each cycle matroid. Among the sources with nonzero coefficient choose $F$ of maximum edge count $m$, then of minimum cycle rank. For $m=0$ the only function is the constant one.
+
+Take the group $\F_2^{V(F)}$ with basis $e_v$. For the edge $uv$ of $F$ use the label $e_u+e_v$. The alternating sum of Lemma~\ref{lem:coverage} is positive for $F$, witnessed by $v\mapsto e_v$. A contribution for another source $H$ gives a bijection from its edges to those of $F$. The differences on each cycle of $H$ sum to zero. This says exactly that its image has even degrees at all vertices of $F$. Thus the bijection maps the cycle space of $H$ into that of $F$. The choice of $F$ forces equality of dimensions and therefore equality of cycle spaces after transport. The minimal nonempty supports now give the same matroid. This isolates the term for $F$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:order}
+For $n\ge1$ there is a finite $2$-group of nilpotency class at most two and exponent dividing four, generated by involutions $x_1,\ldots,x_n$, with these properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item There is a homomorphism to $\F_2^n$ taking $x_i$ to $e_i$.
+\item In a word where each occurring symbol appears exactly twice, the product is the identity precisely when no two pairs of equal symbols interlace.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+On $\F_2^n\times\F_2^{\binom n2}$ put
+\[
+ (v,A)(w,B)=(v+w,A+B+(v_i w_j)_{i>j}).
+\]
+Bilinearity gives associativity. The zero pair is the identity, and the square of any element lies in the central elementary abelian second factor. This proves the group assertions. The elements $x_i=(e_i,0)$ are involutions, and their commutators generate every coordinate of the second factor.
+
+The first coordinate of a word records occurrence parities. The coordinate $(i,j)$ of its second vector counts modulo two the pairs of positions with $i$ before $j$. When both occur twice, this count is odd exactly for $ijij$ or $jiji$ after deleting all other symbols.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}\textup{(ii)}]
+On a vertex-transitive target, fixing the image of one vertex does not affect the density. One can therefore split a source at a cut vertex and multiply the two densities. For the related multiplicative characterization see \cite[Lemma~2.2]{grv}. Iterating over the blocks gives the product of the cyclic block densities and one factor of the edge density for each bridge. This also works in the bigraph setting with transitivity on the two parts. Left translations give the required transitivity for every Cayley target.
+
+To prove independence, take a relation with one source for each data pair and choose $F$ as in the proof of \textup{(i)}. In the group of Lemma~\ref{lem:order} use one generator per vertex of $F$. For an edge $uv$ use $x_u x_v$, from the left in a bigraph, and allow both this element and its inverse $x_v x_u$ for an ordinary graph. The labels are disjoint by their first coordinates. Again $v\mapsto x_v$ witnesses a positive contribution for $F$. The first coordinates give the same cycle-space argument, so any other contribution must give an edge bijection preserving simple cycles in both directions.
+
+Now traverse a simple cycle of $H$. Its successive differences multiply to the identity. Its image is a simple cycle of $F$, so the word formed from the edge labels contains every occurring symbol twice. By Lemma~\ref{lem:order} the matching of equal symbols has no crossing. Thus some two equal symbols are adjacent, by choosing an innermost matched pair. They lie at the junction of two consecutive edge words, since each edge has distinct endpoints. These two directed edges run consecutively in the target cycle. Erase the two equal letters, replacing the two edges by a directed shortcut. The shortened cycle again has a word with product the identity. Induction recovers the traversal order around the target cycle, ending with two inverse directed edges. For a bigraph the common endpoint has the prescribed part because each edge label was oriented from the left.
+
+The equivalence classes of edges generated by common simple cycles are the cyclic blocks and the individual bridges. Indeed a cycle lies within a block, and within a cyclic block any two incident edges lie on a common simple cycle by joining their other endpoints after deleting their common vertex. Hence the edge bijection matches these blocks and preserves incidence inside each one, in both directions. To recover the image of a vertex of a cyclic block take the intersection of the images of two of its incident edges. This vertex is independent of the chosen pair. Three mutually incident edges form a star or a triangle, and the images of a star cannot form a triangle since the inverse preserves cycles. Applying the same construction to the inverse recovers the original vertex. This proves block isomorphism, preserving the parts for bigraphs. Once again the alternating sum isolates the nonzero term for $F$.
+\end{proof}
+
+\begin{corollary}\label{cor:norm}
+On normalized Cayley kernels the cyclic block multiset alone classifies the source functions, which are linearly independent for distinct multisets. The densities of the individual cyclic blocks are algebraically independent. These statements hold for bigraphs and ordinary graphs, and it suffices to normalize the nonempty simple Cayley targets of Theorem~\ref{thm:main}\textup{(ii)} by dividing by their edge density.
+\end{corollary}
+\begin{proof}
+The factorization above gives the first invariance. A linear relation after normalization could be homogenized to one positive edge count by adjoining disjoint single edges to the sources. The resulting relation holds for nonempty simple targets and, by the positive edge count, also for empty ones. This contradicts Theorem~\ref{thm:main}. Products of cyclic block densities correspond to disjoint unions, proving algebraic independence.
+\end{proof}
+
+The same reasoning identifies the algebra of densities on cubelike graphs. It is freely generated by the edge density and one density for each cycle matroid of a cyclic block. Indeed the components of the cycle matroid are exactly the edge classes used in the proof above.
+
+
+\section{A single step averaging operation}\label{sec:step}
+
+Using only regular targets, we can test induced domination by one specified form of step averaging.
+\begin{theorem}\label{step}
+For a finite regular bipartite target with equally large parts, positive edge density $p$ and adjacency matrix $A$, let $J$ denote the all-ones matrix of the same size. Then $H$ is induced-Sidorenko if and only if every such target satisfies
+\[
+ t\left(H,\begin{pmatrix} A &pJ\\ pJ&pJ\end{pmatrix}\right)\le t(H,A),
+\]
+with the uniform probability law on each part. Equivalently, start with two copies of each target vertex, complete every original edge between the two clone classes, then average over the second copy of each part as a single cell while retaining every first copy as a singleton. If the property fails, the ratio of the two densities is unbounded.
+\end{theorem}
+\begin{proof}
+For a normalized kernel $P$, add independent uniform bits on both sides and define $P^\circ$ to equal $P$ on the $00$ block and one elsewhere. If $n=|V(H)|$, then
+\[
+ t(H,P^\circ)=2^{-n}\sum_{S\subseteq V(H)}t(H[S],P).
+\]
+Thus induced-Sidorenko implies the test, taking $P=A/p$. Conversely if the averaging inequality holds for every normalized kernel, apply it to $P^{\otimes k}$. The summand indexed by $S$ gives
+\[
+ 2^{-n} t(H[S],P)^k\le t(H,P)^k .
+\]
+Taking roots proves each required inequality. Any strict violation gives an unbounded ratio, with strictly positive kernels available by a small perturbation toward the constant one.
+
+We justify passage from finite simple targets. Conditional expectations on finite product partitions preserve both marginals and approximate each of the finitely many integrals by bounded $L^1$ approximation. Mix with an arbitrarily small positive constant-one component. We may then approximate cell masses and values by rationals and restore both marginals exactly. Indeed, if the approximate matrix is $B$, write $r_i,c_j,\bar B$ for the weighted row, column and total means under the approximate laws. Replace each entry by $B_{ij}-r_i-c_j+\bar B+1$. The entries remain positive for sufficiently close approximations. Subdivide the rational cells to obtain equal masses on both sides and a square rational matrix.
+
+Scale by a positive rational $p$ so the resulting entries $w_{ij}$ are at most one. Replace each cell by $N$ vertices indexed by $\mathbb Z/N\mathbb Z$, taking $N$ a common multiple of the denominators. For each block independently choose a uniform subset of size $Nw_{ij}$ of this cyclic group. Join two vertices in this block if the difference of their indices lies in the chosen subset. Every resulting graph has edge density $p$ and all degrees equal. For a fixed simple source and any prescribed assignment of cell indices, the differences for distinct edges within any one block are pairwise distinct with probability $1-O_H(1/N)$. This follows by conditioning on all but one endpoint belonging to only one of the two edges. Conditional on distinct differences, the probability of all $h$ required adjacencies in that block is $(Nw_{ij})_h/(N)_h$, tending to $w_{ij}^h$, where $(s)_h$ is a falling factorial. The expected density converges for every induced subgraph. Taking expectations in the finite test, dividing by $p^{|E(H)|}$ and passing to the limit gives the weighted test. The same argument transfers the failure of any fixed ratio bound to some finite regular target.
+\end{proof}
+
+
+
+\section{Rooted components at the ends of a bridge path}\label{sec:bridge}
+
+A normalized transitive target loses the position of every attachment in a source. To recover a rooted component we allow the coefficient of one centered Cayley kernel to vary from cell to cell. The centering keeps the coarse walk unchanged, while the highest power of the coefficient records the entire rooted component.
+
+\begin{lemma}\label{lem:C}
+On the uniform $q$-point space put $C(x,y)=q\ind_{\{x=y\}}-1$. For every fixed bridgeless bigraph $B$,
+\[
+ t(B,C)=q^{\beta(B)}+O_B(q^{\beta(B)-1}).
+\]
+In particular this quantity is positive for sufficiently large $q$.
+\end{lemma}
+\begin{proof}
+Expand the product according to the edges on which the equality term is chosen. A set $D\subseteq E(B)$ forces the vertices in each of the $c(V(B),D)$ components, including isolated vertices, to have a common image. Thus its contribution is
+\[
+ (-1)^{|E(B)|-|D|}q^{|D|-|V(B)|+c(V(B),D)} .
+\]
+Removing a first edge from $B$ lowers the cycle rank by one, since there are no bridges. Further deletions cannot increase it.
+\end{proof}
+
+For a rooted bigraph $(B,r)$ and an $N$-by-$N$ matrix $Z$, write $H_{B,r}(Z;i)$ for the sum of the edge products of $Z$ over maps with root image $i$, using counting measure on all other vertices. Rows and columns always refer to the original named parts.
+
+\begin{lemma}\label{lem:profiles}
+For rooted connected bigraphs with at least one edge, the polynomials $H_{B,r}(Z;1)$, indexed by rooted part-preserving isomorphism classes, are linearly independent for any finite list of classes when $N$ is sufficiently large. This includes a list containing roots on either side.
+\end{lemma}
+\begin{proof}
+In a purported relation pick a graph with a maximal number of vertices among terms with nonzero coefficient. Map each part injectively, using index $1$ only for the root and avoiding that index on the other side. This is possible for $N$ larger than all part sizes. Its monomial uses as many row and column indices, counted separately, as there are vertices, since none is isolated. Any other term producing the same monomial must also be injective on each side. The occurrence of index $1$ fixes the side and the image of the root. Matching the indices gives the rooted isomorphism, contradicting the relation.
+\end{proof}
+
+Fix $N$, a real matrix $Z$, and a real vector $w$ with mean zero on the uniform $N$-point space. Use both parts $[N]\times[q]$ with uniform measure and the family
+\begin{equation}\label{eq:macro}
+ P((i,x),(j,y))=1+\rho w_i w_j+\epsilon Z_{ij}C(x,y).
+\end{equation}
+This is positive and normalized for sufficiently small real $\rho,\epsilon$. Every rooted density depends only on the cell index $i$ at the root, by simultaneous permutation of the microstates $[q]$. The transition on cells has kernel $1+\rho w_iw_j$. We use $\la u,v\ra=N^{-1}\sum_i u_iv_i$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:bridge}]
+Take $q$ large enough for Lemma~\ref{lem:C} on $F_0,G_0$. Write $f,g$ for the densities of the rooted graphs $F,G$ as functions of the cell index in \eqref{eq:macro}. The difference with the induced subgraph obtained by removing the internal vertices of the bridge path is
+\begin{equation}\label{eq:gap}
+ t(H,P)-t(F,P)t(G,P)
+ =\rho^h\la w,w\ra^{h-1}\la f,w\ra\la g,w\ra.
+\end{equation}
+This follows by taking the $h$th power of the cell transition, which is symmetric even though $Z$ is arbitrary. The functions $f,g$ themselves may depend on $\rho$.
+
+At $\rho=0$, a bridge of $F$ may be replaced by the constant one when computing $f$. Indeed the rooted density beyond that bridge depends only on the cell of its first vertex, so integration over that vertex's microstate removes the centered term. It follows that $f$ is a positive scalar multiple of the rooted function $f_0$ of $F_0$. The analogous statement holds for $g_0$. These functions at $\rho=0$ are independent of $w$.
+
+For any rooted component $(B,r)$ let $u_{B,r}(i)$ be its rooted density at $\rho=0$. Its coefficient of $\epsilon^{|E(B)|}$ is
+\begin{equation}\label{eq:top}
+ \frac{t(B,C)}{N^{|V(B)|-1}} H_{B,r}(Z;i).
+\end{equation}
+All edges must choose the centered term. The microstate at the root may be averaged without changing its value, by symmetry.
+
+If $h$ is odd, choose $Z$ having only one nonzero diagonal entry. The top terms in \eqref{eq:top} distinguish the corresponding cell from an unused cell for both components. Thus for small nonzero $\epsilon$ both functions are nonconstant. Choose $w$ with both inner products nonzero at $\rho=0$. Either sign of $\rho$ is allowed, so \eqref{eq:gap} becomes negative for one sign and sufficiently small magnitude.
+
+Suppose $h$ is even. For each fixed $Z$ and small $\epsilon$, nonnegativity of \eqref{eq:gap} for $\rho$ close to zero forces
+\[
+ \la f_0,w\ra\la g_0,w\ra\ge0
+\]
+for every mean-zero $w$. Hence the three columns $1,f_0,g_0$ are linearly dependent. Otherwise the two inner products on the mean-zero subspace could be prescribed independently. Each three-row minor thus vanishes identically as a polynomial in $\epsilon$. Take its coefficient of degree $|E(F_0)|+|E(G_0)|$. By \eqref{eq:top} the corresponding minor with the two rooted homomorphism polynomials also vanishes for every $Z$.
+
+Take $Z$ block diagonal with arbitrary square blocks $X,Y$ of equal sufficiently large size and one unused index. Use as rows of the minor the first cell of each block and the unused cell. Connectedness and the presence of an edge give zero entries at the unused cell and force nonzero contributions to stay within the root's block. We get
+\[
+ H_{F_0,r}(X;1)H_{G_0,s}(Y;1)
+ =H_{G_0,s}(X;1)H_{F_0,r}(Y;1),
+\]
+where $r,s$ denote the roots. Substituting the all-ones matrix for $Y$ gives proportional polynomials. Lemma~\ref{lem:profiles} proves the rooted isomorphism.
+\end{proof}
+
+
+\section{Propagation from one leaf of the bridge tree}\label{sec:leaf}
+
+Delete all bridges of a connected bigraph and contract each remaining component to a node. The bridges form a tree $\mathcal T$ on these nodes. We retain the actual attachment vertices of the bridges in their components. Call a node nontrivial when its component contains an edge. Single vertices, including branch vertices of the tree, are allowed as nodes.
+
+\begin{theorem}\label{thm:leaf}
+Suppose $H$ is induced-Sidorenko. Let $B$ be a nontrivial leaf of $\mathcal T$ with attachment vertex $r$, and suppose the next node is a single vertex of degree two. Direct the tree toward $B$. For every other nontrivial node $D$ let $s$ be the attachment in $D$ of the edge pointing to $B$. Then $(D,s)$ and $(B,r)$ are isomorphic as rooted bigraphs.
+\end{theorem}
+
+The other bridges may have arbitrary positions. In particular, if each leaf is nontrivial and satisfies the hypothesis, all nontrivial components are isomorphic and every attachment vertex lies in the same orbit under these isomorphisms. Indeed, the leaf roots first agree by the theorem. For each bridge at a nontrivial node choose a leaf on its far side. Taking that leaf as the reference in the theorem gives the assertion for this attachment. Any path of bridges between two nontrivial nodes passing only through single-vertex nodes has even length, since its endpoints lie in the same named part.
+
+\begin{proof}
+Use \eqref{eq:macro}, taking $q$ large enough for Lemma~\ref{lem:C} simultaneously on all the nontrivial nodes. For each node $D$, divide the weight of a vertex assignment by $t(D,P)$ to obtain a probability law $\pi_D$ relative to the uniform product measure. If $i(s)$ is the cell at a vertex $s$, write
+\[
+ a_{D,s}=\E_{\pi_D}w_{i(s)},\qquad
+ b_{D,s,t}=\E_{\pi_D}w_{i(s)}w_{i(t)}.
+\]
+The two vertices in the second moment may coincide.
+
+\emph{A vanishing moment.}
+Use the first two bridges from $B$ in \eqref{eq:gap}. Let $G$ be the remaining graph at the other end, rooted at its attachment $s_0$. Write $A_G$ for the integral of its edge product multiplied by $w_{i(s_0)}$. For sufficiently small positive $\rho$, induced domination implies
+\[
+ a_{B,r} A_G\ge0 .
+\]
+At $\rho=0$ the equation $a_{B,r}=0$ is linear in $w$. Suppose we have a nonzero mean-zero solution at which this linear condition is nontrivial on the mean-zero space. The implicit function theorem, varying $w$ along a direction with nonzero derivative, supplies $w(\rho)$ through this solution with $a_{B,r}=0$ exactly. For each sufficiently small positive $\rho$ we must have $A_G=0$ on that curve. Otherwise we could perturb $w$ to change the sign of $a_{B,r}$ without changing the sign of $A_G$. All these perturbations take place inside the open set of positive kernels.
+
+\emph{Expansion along the tree.}
+Conditional on all cell assignments, the term involving $C$ on any bridge integrates to zero. On deleting that bridge the integral on each side with the incident microstate fixed is independent of that microstate by permutation symmetry. The two remaining microstates can therefore be integrated against $C$, which has zero mean. This also works with the extra factor at $s_0$.
+
+Expand the remaining bridge factors $1+\rho w_iw_j$ in $G$ and divide $A_G$ by the product of all node densities in $G$. A set $J$ of selected bridges gives $\rho^{|J|}$ times a product of node moments, with one factor $w$ at each selected attachment and one extra factor at $s_0$. An unmarked node contributes one.
+
+For each node let its entrance be the attachment on the way toward $B$, using $s_0$ at the root node of $G$. Call a nontrivial node different if it fails the assertion of the theorem at its entrance. Suppose such nodes exist. Let $d$ be their minimum distance in the tree from the root node of $G$ and let $\Pi$ be the shortest paths from that node to them, allowing $d=0$.
+
+On the curve $w(\rho)$ an entrance with just one mark has zero moment at a single-vertex node or at any nontrivial node matching $(B,r)$. The connected part of $J$ at the root either has just the extra mark or has a farthest leaf marked only at its entrance. Thus terms with $|J|<d$ vanish identically. For $|J|=d$ a nonzero term must be precisely a path of $\Pi$. Divide by $\rho^d$ and let $\rho$ decrease to zero. At the original $w$ and $\rho=0$ we obtain
+\begin{equation}\label{eq:path}
+ 0=\sum_{\gamma\in\Pi}a_{D_\gamma,s_\gamma}
+ \prod_{U\in\gamma\setminus\{D_\gamma\}} b_{U,s_U,t_U},
+\end{equation}
+where $D_\gamma$ is the final node and $s_U,t_U$ are the entrance and exit along the path.
+
+\emph{Separation of the path contributions.}
+Choose $n$ larger than every node's vertex count and use $N=n+3$ and
+\[
+ Z=\operatorname{diag}(\lambda,\lambda,X,0),
+\]
+where $\lambda>0$ and $X$ is any positive $n$-by-$n$ matrix. Write $j$ for the first index of $X$ and $k$ for the final unused index. Let $f(i)$ be the rooted density of $(B,r)$ at $\rho=0$. Since $f(1)=f(2)$, we can take
+\[
+ \alpha=\frac{f(j)-f(k)}{f(1)-f(k)},\qquad
+ w=(1-\alpha,-1,e_1,-1+\alpha),
+\]
+where $e_1$ is the first unit vector in the $X$ block. This choice has mean zero and is orthogonal to $f$. By \eqref{eq:top}, $f(1)-f(k)$ is a nonzero polynomial in $\epsilon$, so the choice is valid for all sufficiently small positive $\epsilon$ and the linear condition above is nontrivial.
+
+Every term of \eqref{eq:path} is now rational in $\epsilon$ at $\rho=0$. The identity therefore holds as a rational identity. We may read its leading terms at infinity without imposing positivity there. Write $m_D=|E(D)|$, and write $H_D(X)$ for the unrooted homomorphism sum on $X$. By \eqref{eq:top},
+\[
+ \lim_{\epsilon\to\infty}\alpha=\lambda^{-m_B}H_{B,r}(X;1).
+\]
+For each nontrivial node, connectedness forces an assignment in the top term to lie within one of the three nonzero blocks of $Z$. Consequently
+\[
+ \lim_{\epsilon\to\infty} a_{D,s}
+ =\frac{H_{D,s}(X;1)-\lambda^{m_D-m_B}H_{B,r}(X;1)}
+ {2\lambda^{m_D}+H_D(X)}.
+\]
+After this limit, as $\lambda\to\infty$, every intermediate second moment at a nontrivial node tends to one. The two singleton blocks of weight $\lambda$ each carry limiting mass $1/2$ and the values of $w$ there tend to $1,-1$. This applies also to repeated attachments. At single-vertex nodes the second moment tends to $4/N$. Thus each product of intermediate moments has a positive limit $c_\gamma$ independent of $X$.
+
+Let $m_*=\min_{\gamma\in\Pi}m_{D_\gamma}$. If $m_*<m_B$, first take the limit in $\epsilon$, multiply \eqref{eq:path} by $2\lambda^{m_*}$ and let $\lambda\to\infty$. We get
+\[
+ 0=\sum_{m_{D_\gamma}=m_*} c_\gamma H_{D_\gamma,s_\gamma}(X;1)>0.
+\]
+Otherwise multiply by $2\lambda^{m_B}$ to obtain
+\[
+ 0=\sum_{m_{D_\gamma}=m_B} c_\gamma H_{D_\gamma,s_\gamma}(X;1)
+ -\Big(\sum_{\gamma\in\Pi}c_\gamma\Big) H_{B,r}(X;1).
+\]
+This polynomial identity contradicts Lemma~\ref{lem:profiles}, since the final rooted type is absent from the first sum. The result follows.
+\end{proof}
+
+\section{Generalized theta graphs}\label{sec:theta}
+
+Let $\Theta(\ell_1,\ldots,\ell_d)$ consist of internally disjoint paths between two common terminals, of lengths $1\le\ell_1\le\cdots\le\ell_d=L$ of one parity, with $d\ge2$ and at most one path of length one. For a normalized kernel let $P_j$ denote the $j$-step alternating walk kernel from the first terminal, alternating $P$ and its transpose. Then
+\[
+ t(\Theta,P)=\int \prod_{i=1}^d P_{\ell_i}(x,y)\,d\mu(x)\,d\nu_L(y),
+\]
+where $\nu_L$ is the terminal law. Deleting any vertices first leaves a forest if a terminal is deleted, or else retains a subset of whole paths and a collection of tree pieces attached at at most one terminal apiece. Integrating leaves uses the unit marginals. Thus one need only compare the displayed product with products of sublists corresponding to the remaining paths. A direct edge between the terminals, when present, always remains if both terminals remain.
+
+\begin{proposition}\label{even}
+Every theta graph with all lengths even is induced-Sidorenko. The same holds when all lengths agree or when the lengths are $1,L,\ldots,L$.
+\end{proposition}
+\begin{proof}
+For even lengths the kernels $P_{2j}=(PP^\top)^j$ are positive semidefinite and preserve constants. Subtracting one leaves positive semidefinite kernels, as is seen on finite approximations. Expanding the product in these centered kernels, every integral is nonnegative by the Schur product theorem. This gives all comparisons. If all lengths agree, use monotonicity of the moments of a nonnegative mean-one variable in integer orders starting at one. For the last case work under the probability measure with density $P$. The variable $P_L$ has mean $t(C_{L+1},P)\ge1$ there by the even case. Its moments are nondecreasing, as required.
+\end{proof}
+
+\begin{theorem}\label{odd}
+If all path lengths are odd and at least two are strictly less than $L$, the theta graph fails to be induced-Sidorenko. In fact, deleting the interiors of all paths of maximum length can increase the normalized density by an unbounded factor.
+\end{theorem}
+\begin{proof}
+Write $s$ for the number of shorter paths, and $b=d-s$. Put $u=\ell_1+\ell_2$ and $v=\ell_1+L>u$. Take $\delta\downarrow0$ and integers $N$ such that $N\delta^u\to\infty$ and $N\delta^v\to0$. Use the uniform space $\{\pm1\}\times\{\pm1\}^N$ on each side, and the kernel
+\[
+ P((a,x),(a',y))=
+ \begin{cases}
+  1+\rho,&a=a',\\
+  (1-\rho)K_\delta(x,y),&a\ne a',
+ \end{cases}
+\quad K_\gamma(x,y)=\prod_{j=1}^N (1+\gamma x_j y_j),
+\]
+where $0<\rho<1$ is fixed. Both marginals are one. On functions constant within each half, this kernel has eigenvalues $1,\rho$. On functions of mean zero in each half the action exchanges halves and applies $(1-\rho)K_\delta/2$. Since $K_\alpha K_\beta=K_{\alpha\beta}$ under operator multiplication, every odd walk kernel equals $1+\rho^j$ on equal halves and
+\[
+ P_j=1-\rho^j + c_j(K_{\delta^j}-1),
+ \qquad c_j=2((1-\rho)/2)^j,
+\]
+on unequal halves. The coefficient $1-\rho^j-c_j$ is nonnegative, including the case $j=1$ where it vanishes.
+
+For a subset $I$ of the paths write
+\[
+ M(I)=\E\prod_{i\in I}K_{\delta^{\ell_i}}
+ =\left(\sum_{\substack{T\subseteq I\\|T|\ {\rm even}}}
+ \delta^{\sum_{i\in T}\ell_i}\right)^N .
+\]
+This identity uses independent fair coordinate products $x_jy_j$. In particular $M([s])\ge(1+\delta^u)^N\to\infty$. For $I\subseteq[s]$ and $J\subseteq\{s+1,\ldots,d\}$,
+\[
+ 1\le M(I\cup J)/M(I)\le(1+2^d\delta^v)^N=1+o(1),
+\]
+since every nonempty even subset meeting $J$ has total length at least $v$.
+
+On unequal halves expand each factor as a nonnegative constant plus $c_jK_{\delta^j}$. The product integral for the short paths diverges by its all-kernel term. The uniform ratio estimate shows that including the long paths multiplies this integral by $(1-\rho^L)^b+o(1)$. The equal-half contributions are bounded. The full density divided by the short-path density therefore tends to $(1-\rho^L)^b<1$. Fix a strict example and take tensor powers to obtain an arbitrarily large reverse ratio.
+\end{proof}
+
+
+\section{Classification through cycle rank two}\label{sec:classification}
+
+For a connected graph put $\beta=|E|-|V|+1$. Deleting pendant trees does not affect the induced-Sidorenko property, since integrating any leaf contributes one and every induced subgraph of the remaining graph is still induced in the original. For a disconnected source the property is equivalent to the property in every component. One direction follows by multiplication, and for the converse we test an induced subgraph in one component while keeping the others intact, first with positive kernels and then by continuity.
+
+\begin{theorem}\label{bicyclic}
+Let $H$ be a connected finite simple bigraph with $\beta\le2$.
+If $\beta\le1$ it is induced-Sidorenko. For $\beta=2$, remove all pendant trees.
+\begin{enumerate}
+\item For three parallel paths, all even lengths work. For odd lengths the property holds if and only if the two largest lengths are equal.
+\item For two cycles of lengths $2s,2t$ meeting in one vertex or joined by a path of length $h$, taking $h=0$ for a common vertex, the property holds if and only if $h\le1$ or both $s=t$ and $h$ is even.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For trees and cycles this follows by leaf deletion and positivity of even cycle moments. After deleting trees at rank two the sum of degrees minus two per vertex is two. There is one vertex of degree four or two of degree three, all others having degree two. Tracing the intervening paths gives exactly the stated possibilities.
+
+For three paths apply Proposition~\ref{even} and Theorem~\ref{odd}, leaving lengths $k,L,L$ with $k<L$ odd. For any normalized kernel, under the probability measure with density $P_k$ the nonnegative variable $P_L$ has mean
+\[
+ \int P_kP_L=t(C_{k+L},P)\ge t(C_{2L},P)\ge1.
+\]
+Indeed the even cycle densities are the sums of the corresponding powers of the singular values of $P$, which belong to $[0,1]$ and include one. Jensen's inequality gives $\int P_kP_L^2\ge t(C_{k+L},P)^2$, dominating every possible induced density.
+
+For two cycles, use the rooted cycle density
+\[
+ f_s(x)=(PP^\top)^s(x,x)=\int P_s(x,z)^2\,d\nu_s(z)\ge1
+\]
+when the root lies on the left, with the transposed definition on the right. These identities can be read on finite spaces throughout, by the approximation in Theorem~\ref{step}. The density of the whole graph is
+$\E[f_s(X_0)f_t(X_h)]$ for the stationary alternating walk. It dominates either individual cycle density. The only remaining induced comparison occurs when both cycles survive and the path between them is broken. This is possible exactly for $h\ge2$ and asks for
+\[
+ \operatorname{Cov}(f_s(X_0),f_t(X_h))\ge0.
+\]
+When $s=t$ and $h$ is even this follows from positive semidefiniteness of the even walk operator.
+
+In all remaining cases Theorem~\ref{thm:bridge} excludes the property. The two bridgeless components at the path ends are exactly the two cycles.
+\end{proof}
+
+
+\section{Lengths of paths joining bridgeless components}\label{sec:lengths}
+
+Let $T$ be a tree with at least two nodes. Replace each node $v$ by a connected bridgeless bigraph $D_v$ containing an edge. For each edge $e$ of $T$ join the corresponding bigraphs at arbitrary attachment vertices by a path of length $h_e\ge2$ with new internal vertices. All the paths are disjoint except at possible common attachments. We require the resulting graph $H$ to respect the named parts.
+
+\begin{theorem}\label{thm:length}
+If $H$ is induced-Sidorenko then all $D_v$ are isomorphic, the attachment vertices lie in one common orbit under these isomorphisms, and all $h_e$ are even. Moreover, for every threshold $t$, the components of the spanning forest
+\[
+ T_{<t}=(V(T),\{e:h_e<t\})
+\]
+have equal numbers of nodes. In particular all lengths agree if $T$ is a star or the number of nodes of $T$ is prime.
+\end{theorem}
+\begin{proof}
+The first assertions follow from Theorem~\ref{thm:leaf} applied at every leaf. In particular all attachment vertices are on the same side. Write $D$ for the common underlying bigraph and $m=|E(D)|$.
+
+\emph{Independent choice of the vertex law.}
+Let $Q$ be a symmetric nonnegative kernel on the uniform $N$-point space with every row mean one. For a probability law $\eta$ on these points and any spanning forest $S$ obtained by deleting edges of $T$, put
+\[
+ Z(S)=\E_{i_v\ {\rm iid}\ \eta}
+  \prod_{uv\in E(S)} Q_{h_{uv}}(i_u,i_v),
+\]
+where the walk kernels $Q_h$ always use the original uniform law. We claim that $Z(T)\ge Z(S)$ for every $Q,\eta,S$.
+
+First take $Q$ strictly positive. In place of \eqref{eq:macro} use
+\[
+ P((i,x),(j,y))=Q(i,j)+\epsilon z_i\ind_{\{i=j\}}C(x,y)
+\]
+with $z_i\ge0$ and fixed sufficiently small $\epsilon>0$, independent of $q$. This is nonnegative since $C\ge-1$. Deleting the interiors of paths indexed by $E(T)\setminus E(S)$ gives an induced subgraph. As in Section~\ref{sec:leaf}, the centered terms on bridges integrate to zero, so the surviving paths contribute their walk kernels $Q_{h_e}$.
+
+Within each $D_v$ the full set of centered terms is the only choice reaching order $q^{\beta(D)}$ by Lemma~\ref{lem:C}. The diagonal constraint forces every vertex of the connected bigraph $D_v$ into the same cell $i$. Its leading weight for this choice of $i$ is
+\[
+ q^{\beta(D)}N^{-|V(D)|}\epsilon^m z_i^m.
+\]
+Taking $z_i^m=\eta(i)$, dividing both densities by the identical product of common factors and letting $q\to\infty$ proves the claim. Approximation by strictly positive $Q$ gives the general case.
+
+\emph{Two closed classes.}
+Fix $t>0$ distinct from all lengths. For a parameter $R\to\infty$ let $n=\lceil R^t\rceil$. Use two classes of $n$ points each. Set $Q$ to zero across classes, to two throughout the second class and to
+\[
+ 2\big(1+R^{-1}(n\ind_{\{i=j\}}-1)\big)
+\]
+in the first class. On the first class $Q_h$ has the same formula with $R^{-h}$ in place of $R^{-1}$. Give one point of the first class mass $R^{-p}$ and one of the second mass $1-R^{-p}$, with $p>0$. For a connected subtree $U$, all its nodes must lie in the same class. Its two contributions give
+\[
+ Z(U)\asymp 1+R^{w(U)-p|V(U)|},\qquad
+ w(U)=\sum_{e\in E(U)}(t-h_e)_+.
+\]
+Here $Z(U)$ uses just the nodes of $U$, and the comparison constants are independent of $R$. The formula includes an isolated node.
+
+Take $S=T_{<t}$. Its component weights sum to $w(T)$. If any component $U$ has $w(U)/|V(U)|>w(T)/|V(T)|$, choose $p$ strictly between the two numbers. Then $Z(T)$ stays bounded while $Z(S)$ diverges by multiplication over components. Thus the ratios are all equal. Varying $t$ within the same interval between consecutive lengths gives equal slopes
+$(|V(U)|-1)/|V(U)|$ for all components. This proves the equal-size condition, including thresholds at a path length by approaching from below. The condition is automatic for $t\le0$.
+
+If the lengths differ, the forest obtained by keeping just the shortest edges has at least two components of equal size at least two. This is impossible for a star or a tree of prime order.
+\end{proof}
+
+Here is an exact criterion at arbitrarily large cycle rank. At each node of a star take a nonempty collection of generalized theta graphs as in Section~\ref{sec:theta}, each having all paths of one common length within that theta graph. Identify one terminal of every graph in the collection to a single root. Allow different path lengths and numbers of paths across the collection. This construction includes any bouquet of even cycles rooted at their common vertex. Join each leaf root to the central root by a path of length at least two.
+
+\begin{corollary}\label{cor:star}
+The resulting bigraph is induced-Sidorenko exactly when the rooted bigraphs at all nodes are isomorphic and all joining paths have the same even length.
+\end{corollary}
+\begin{proof}
+Necessity follows from Theorem~\ref{thm:length}. For sufficiency denote the common rooted density by $f$. A single theta graph with $b$ paths of length $j$ contributes
+$\int P_j(x,y)^b\,d\nu_j(y)$ at its root $x$. It is at least one, and decreases weakly when paths are removed, by monotonicity of moments from order one onward. Removing the other terminal leaves only trees. Products over the collection give $f\ge1$ and the same monotonicity for every induced subgraph retaining the root. Removing the root leaves a forest.
+
+Write $M=\int f$ and let $K$ be the common even walk operator, which is positive semidefinite and preserves constants. For $a$ leaves define
+\[
+ I_j=\int f(Kf)^j,\qquad 0\le j\le a .
+\]
+Then $I_0=M$ and $I_1\ge M^2$ by positivity on $f-M$. Cauchy--Schwarz gives $I_j^2\le I_{j-1}I_{j+1}$ for $1\le j<a$. Hence $I_a\ge I_j M^{a-j}$ for every $j$.
+
+The original density is $I_a$. If the central root survives and $j$ joining paths remain intact with both roots present, the induced density is at most $I_j M^{a-j}$ by the rooted comparisons and leaf integration. If the central root is absent, the density is at most $M^a\le I_a$. This proves sufficiency.
+\end{proof}
+
+\section{Linear inequalities for marked forests}\label{sec:LP}
+
+We next give a decision procedure that permits arbitrary branching in the connecting tree. The entropy argument follows the method of Kopparty and Rossman \cite[Theorems~3.1 and 3.3]{kr} for homomorphism domination and its use for pairs of forests by Behague, Crudele, Noel and Simbaqueba \cite{bcns}. Here the kernel has two prescribed marginals and we allow an additional function at marked vertices. A forest by itself has constant density one for these kernels. The marks and the two marginal constraints together require a modification of the target used to test necessity.
+
+
+
+Let $A$ be a finite bigraph forest with a multiset $M_A$ of marked vertices. A mark of multiplicity $b$ contributes $b$ identical factors.
+For finite probability spaces with a nonnegative kernel $P$ of unit marginals
+and a nonnegative function $f$ on the disjoint union of the two state spaces, put
+\[
+ Z_A(P,f)=\mathbb E\prod_{uv\in E(A)}P(X_u,Y_v)
+                    \prod_{a\in M_A}f(\xi_a).
+\]
+Here $\xi_a$ denotes the state on its prescribed side. Write $m_a$ for the multiplicity of vertex $a$. A component with no mark contributes one. Isolated marks are allowed.
+
+We treat two ranges of the auxiliary function, either $f\ge0$ or $f\ge1$. It will be important that the latter range has its own exact criterion.
+
+For a marked forest $S$ introduce numbers $d_i\ge0$ at its vertices,
+$d_{ij}\ge\max(d_i,d_j)$ at its edges, and numbers $z_i$ at its vertices. In the first range the $z_i$ are arbitrary real numbers. In the second require $z_i\ge0$. At \emph{each} vertex $i$ attach a private path $i i' i''$ of
+length two, forming $S^+$. Give both new vertices values $d=z=0$ and
+the two new edges values $d_i,0$, respectively. In the first range restrict to part-preserving homomorphisms $\pi:A\to S^+$ taking all marks to old vertices. In the second allow all part-preserving homomorphisms. In either case define
+\[
+ L_A(\pi)=\sum_{a\in M_A}z_{\pi a}
+      -\sum_{ab\in E(A)}d_{\pi a,\pi b}
+      +\sum_{a\in V(A)}(\deg_A(a)-1)d_{\pi a}.
+\]
+A mark may be taken to any old vertex on its side, whether marked or not.
+
+\begin{theorem}\label{thm:LP}
+Let $T,S$ be finite marked bigraph forests with $S$ nonempty. In either range, $Z_T(P,f)\ge Z_S(P,f)$ for every finite normalized $P$ and every allowed $f$ if and only if
+\[
+ \max_{\pi:T\to S^+} L_T(\pi)\ge L_S(\mathrm{id})
+\]
+for every choice of $d,z$ as above. The maximum over an empty set is
+$-\infty$. This is a finite linear test. For failure one imposes
+$L_S(\mathrm{id})-L_T(\pi)\ge1$ for all eligible maps, using homogeneity
+to scale any common strict gap.
+\end{theorem}
+
+\begin{proof}
+First assume the linear test. Work with strictly positive data, discarding
+states of measure zero. Let $\mu_i$ be the reference law on the side of
+vertex $i$, and $\mu_{ij}$ the edge law with density $P$ with respect to
+the product of the two reference laws. Its marginals are the prescribed
+laws. On assignments to $S$ let $\nu$ be the law obtained by weighting
+the independent variables by the product in $Z_S$ and normalizing.
+Use its vertex and edge marginals to set
+\[
+ d_i=D(\nu_i\Vert\mu_i),\qquad
+ d_{ij}=D(\nu_{ij}\Vert\mu_{ij}),\qquad
+ z_i=\mathbb E_{\nu_i}\log f.
+\]
+Here $D(p\Vert q)=\sum_x p(x)\log(p(x)/q(x))$ denotes relative entropy. Marginalization gives both edge bounds.
+
+On a forest, consistent positive vertex and edge laws determine a
+Markov law by sampling one root per component and then sampling each
+child using its conditional edge law. For this law $\eta$ let $D_a,D_{ab}$
+denote its corresponding relative entropies. The variational bound is
+\[
+ \log Z_A\ \ge\ \sum_{a\in M_A}\mathbb E_{\eta_a}\log f
+  -\sum_{ab\in E(A)}D_{ab}
+  +\sum_{a\in V(A)}(\deg_A(a)-1)D_a.
+\]
+Indeed the law factors as the product of edge laws divided by the
+vertex laws to the powers $\deg_A(a)-1$. Substitution into nonnegativity
+of relative entropy against the normalized weighted assignment law
+gives the display. The weighted law on $S$ is itself Markov, since
+conditioning on a vertex makes its branches independent. Thus
+$\log Z_S=L_S(\mathrm{id})$.
+
+Fix an eligible $\pi$. At vertices and edges mapped entirely into $S$,
+copy the corresponding marginals of $\nu$. Consider a component of
+vertices mapped outside $S$. If this is a whole component of $T$, use the reference Markov law. Its entropy cost is zero. In the first range it carries no marks, and in the second the mark rewards are nonnegative. Otherwise there is a nonempty boundary consisting of adjacent old-image vertices. All these boundary vertices map to the same $i$, as the paths added to $S$ are
+private. Give each interior vertex its distance $j$ to the nearest
+boundary vertex within this component and its boundary. Adjacent levels
+differ by exactly one because they differ by at most one and the boundary vertices all lie on the same side of the bipartition.
+
+Starting at $\nu_i$, push the law forward $j$ steps by the alternating
+reference transition kernels associated with $P$, and use this law at
+level $j$. On an edge between levels $j-1$ and $j$ use the joint law
+of one such step. These prescriptions have consistent marginals. The
+relative entropy on that edge is precisely the relative entropy at
+level $j-1$, by the chain rule, and this is the larger of the two
+endpoint entropies. Consequently, writing $E_*$ for the edges with
+at least one new-image endpoint and $V_*$ for the new-image vertices,
+\[
+ \sum_{ab\in E_*}D_{ab}
+   -\sum_{a\in V_*}(\deg_T(a)-1)D_a
+ \le \sum_{ab\in E_*}d_{\pi a,\pi b}.
+\]
+To see this, replace each edge maximum by the sum of its endpoint
+entropies minus their minimum. For every interior vertex choose one edge
+to a lower level. The chosen edges are distinct and the minimum on each
+is its interior vertex's entropy. The only remaining boundary contributions
+are $d_i$ per edge entering the private path, as on the right.
+For marks mapped outside $S$ in the second range, $\log f\ge0$ covers the assigned reward zero. Gluing these laws on $T$ and applying the variational bound gives
+$\log Z_T\ge L_T(\pi)$. Maximizing proves the assertion, and continuity
+covers zero weights.
+
+Conversely fix any allowed data and $R>1$. Realize $S^+$ as a weighted
+target, starting with unnormalized edge masses. Give an old edge $ij$
+mass $cR^{-d_{ij}}$, where $c=1/(2+2\Delta(S))$. Give $ii'$ the
+remaining mass
+\[
+ R^{-d_i}-\sum_{j:ij\in E(S)} cR^{-d_{ij}},
+\]
+between $R^{-d_i}/2$ and $R^{-d_i}$. Give $i'i''$ mass one. Divide
+all edge masses by their sum, which is bounded above and below by
+positive constants independent of $R$. The two marginal laws $\mu$ of
+this probability distribution have masses comparable to $R^{-d_i}$
+at old vertices and to one at new vertices. Take $P$ to be its density
+relative to the product of these marginal laws, and put $f(i)=R^{z_i}$
+at old vertices. On the new vertices set $f=0$ in the first range and $f=1$ in the second. Both kernel marginals are one.
+An assignment contributing to $Z_A$ is exactly an eligible map, and
+its contribution is comparable to $R^{L_A(\pi)}$, by multiplying
+the edge masses and dividing by the vertex masses to the powers
+$\deg_A(a)-1$. In particular $Z_S$ contains the identity contribution.
+A strict gap between the identity score and all scores for $T$ violates
+the desired inequality for sufficiently large $R$.
+\end{proof}
+
+
+\begin{corollary}\label{cor:LP}
+For a fixed pair $T,S$ the comparison is decidable by a linear program of size polynomial in the input size.
+\end{corollary}
+\begin{proof}
+Root each component of $T$ and work from its leaves upward. At each vertex $a$ retain just the possible images $i$ of its descendant subtree, determined by the mark restriction at $a$ and the existence of an adjacent possible image for each child. If a root has no possible image the test fails. For each possible image use a variable $Y_{ai}$ and impose
+\[
+ Y_{ai}\ \ge\ m_a z_i+(\deg_T(a)-1)d_i+\sum_{b\text{ child of }a} R_{bi},
+ \qquad R_{bi}\ \ge\ Y_{bj}-d_{ij}
+\]
+for every eligible neighbor $j$ of $i$ for the child $b$. For each root $a$ bound all $Y_{ai}$ above by a common variable $U_a$. Require $\sum_{a\text{ root}} U_a\le L_S(\mathrm{id})-1$. For given $d,z$, minimizing the upper bounds from the leaves up computes the maximum score, since child subtrees have independent choices once the parent image is fixed. Feasibility is therefore equivalent to failure of the comparison. All coefficients have polynomial bit length.
+\end{proof}
+
+
+\section{Trees with attached rooted bigraphs}\label{sec:decorated}
+
+Let $(D,r)$ be a connected rooted bigraph containing a cycle, with $D-r$ a forest. Say that $D$ is \emph{monotone at $r$} if for every finite normalized kernel and every root state its rooted density dominates that of every induced subgraph containing $r$, at the same root state. Throughout this section states have positive reference masses. Taking just the root shows that the full rooted density is at least one.
+
+\begin{proposition}\label{prop:rooted}
+Monotonicity at $r$ can be decided by finitely many applications of Theorem~\ref{thm:LP} in the range $f\ge0$.
+\end{proposition}
+\begin{proof}
+Take $r$ on the left, and mark its neighbors in the forest $A=D-r$. At root state $x$ the rooted density is $Z_A(P,f)$ with $f(y)=P(x,y)$ on the right. An induced subgraph retaining $r$ gives the corresponding induced marked subforest $S$ of $A$. We claim that the comparison is equivalent to
+\[
+ Z_A(Q,f)\ge Z_S(Q,f)
+\]
+for all finite normalized $Q$ and every nonnegative right-hand function $f$ of mean one.
+
+Only necessity needs proof. We may first suppose $Q$ strictly positive, by continuity. Adjoin an extra left state of mass $\tau$, multiplying the old left masses by $1-\tau$. Give the extra row values $f(y)$, and replace the old rows by
+\[
+ Q(x,y)+\frac{\tau}{1-\tau}(1-f(y)).
+\]
+For sufficiently small $\tau>0$ all entries are nonnegative and both marginals are one. Use the extra state as the root and let $\tau$ tend to zero. Terms mapping any other left vertex to the extra state vanish. This proves the claim.
+
+Adjoin to $S$ as many isolated marked right vertices as there are missing marks of $A$. Both sides are now homogeneous of the same degree in $f$, so the mean-one condition may be dropped. The added factors equal one for mean-one functions. Theorem~\ref{thm:LP} applies.
+\end{proof}
+
+A collection of equal-path theta graphs joined at a common terminal as in Corollary~\ref{cor:star} is monotone at that terminal. The condition can be stricter than induced domination. For example $\Theta(2,2,4)$ is induced-Sidorenko by Proposition~\ref{even}. At an endpoint the rooted comparison after deleting the interior of the long path would require
+\[
+ \int (Qf)^2 Q^3f\ge\int (Qf)^2
+\]
+for every symmetric normalized $Q$ and every nonnegative $f$ of mean one. Take the two closed classes from Theorem~\ref{thm:length} with $2<t<3$. Let $f$ be the density of a law assigning mass $p\in(0,1/2)$ to a single point in the first class and the remaining mass uniformly to the second class. The contribution to the right side from the distinguished point is of order $nR^{-2}\to\infty$ and all others together are bounded. At that point $Q^3f\to2p$, and $Q^3f$ is uniformly bounded. Hence the ratio tends to $2p<1$.
+
+Our next lemma permits an arbitrary increase of the rooted weight at each state while keeping the walk law on the connecting tree unchanged.
+
+\begin{lemma}\label{lem:readout}
+Let $(D,r)$ be as above, without assuming monotonicity at $r$, and take $r$ on the left. Suppose $Q$ is a strictly positive normalized square matrix on uniform spaces of size $N$. Write $t_{D,r}(Q;i)$ for the rooted density under $Q$. Given any function $f$ with $f(i)\ge t_{D,r}(Q;i)$ at every cell, there are normalized kernels $P_q$ on $[N]\times[q]$ with the following properties.
+\begin{enumerate}
+\item Each block $(i,j)$ has all row and column means equal to $Q(i,j)$.
+\item The rooted density of $D$ at $(i,x)$ is independent of $x$ and tends to $f(i)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For $J\subseteq E(D)$ use $\beta(J)$ for the cycle rank on those edges. Put
+\[
+ \alpha=\max_{\varnothing\ne J\subseteq E(D)}\frac{\beta(J)}{|J|}>0,
+ \qquad
+ P_q((i,x),(j,y))=Q(i,j)+q^{-\alpha}z_i\ind_{\{i=j\}}C(x,y),
+\]
+where $z_i\ge0$ will be fixed. These kernels are nonnegative for all sufficiently large $q$ and have the asserted block means. Simultaneous permutations give independence of the root microstate.
+
+In the expansion of the rooted density according to the edges $J$ taking the centered term, the microstate integral is the unrooted density on $J$ by permutation symmetry. It is $O_D(q^{\beta(J)})$ by the expansion in Lemma~\ref{lem:C}. Thus only the empty set and nonempty maximizing sets survive in the limit. Every maximizing set is bridgeless, since deleting a bridge would keep its positive cycle rank and increase its ratio. Every component containing an edge therefore contains a cycle and must contain $r$. The selected edges consequently form one connected subgraph after ignoring isolated vertices. Their cells are all forced to equal the root cell $i$.
+
+By Lemma~\ref{lem:C} the leading microstate coefficient is one. The limiting rooted density at $i$ is therefore
+\[
+ u_i+\sum_{J\ {\rm maximizing}} c_{i,J}z_i^{|J|},
+ \qquad
+ u_i=t_{D,r}(Q;i),\qquad c_{i,J}>0 .
+\]
+The coefficients are positive because the remaining edges carry strictly positive $Q$ entries. Each is independent of every $z_j$. As at least one maximizing set exists, this polynomial in $z_i$ increases continuously from $u_i$ to infinity. Choose its argument separately at each $i$ to give $f(i)$.
+\end{proof}
+
+
+In the preceding lemma one can start from any finite normalized $Q$ with positive state masses. First perturb $Q$ toward the constant one. Then subdivide right states if necessary so that distinct left states have distinct partners on the right, using the partner in place of $j=i$ in the formula. The proof is unchanged with nonuniform masses. A target weight $f$ may be replaced after perturbation by the maximum of $f$ and the perturbed rooted density, which converges back to $f$. Identical clones from subdivision leave all densities unchanged.
+
+For the remainder of the section let $D$ consist of one or more theta graphs joined at the left terminal $r$, with the $p$th graph having $b_p\ge2$ paths all of length $j_p\ge2$. For a bigraph forest $A$ with marks on the left let $A[D]$ be obtained by attaching a separate copy of $D$ at every mark, identifying $r$ with its marked vertex. The multiplicity of a vertex is the number of copies attached there. There is no restriction on the degrees of the vertices of $A$ or on distances between marks.
+
+\begin{theorem}\label{thm:decor}
+Let $T,S$ be two such marked forests. The inequality
+\[
+ t(T[D],P)\ge t(S[D],P)
+\]
+for every normalized $P$ is decidable by a polynomial-size linear program. More precisely, use the linear test of Theorem~\ref{thm:LP} for the range $f\ge1$ and impose the following additional lower bounds on the variables $z_i$ at old left vertices. For an oriented step on any old edge put $c(i,j)=d_{ij}-d_i$. Write
+\[
+ B_{b,j}(i)=
+ \max\left(\{0\}\cup
+ \left\{(b-1)d_{i_j}-b\sum_{\ell=1}^{j} c(i_{\ell-1},i_\ell)
+       : i=i_0,\ldots,i_j\text{ is a walk in }S\right\}\right).
+\]
+The required bounds are
+\begin{equation}\label{eq:bounds}
+ z_i\ge\sum_p B_{b_p,j_p}(i).
+\end{equation}
+An empty $S$ may be replaced by a single unmarked vertex.
+\end{theorem}
+
+\begin{proof}
+Write $f_P(x)$ for the rooted density of $D$, so that
+\[
+ t(A[D],P)=Z_A(P,f_P),\qquad
+ f_P(x)=\prod_p\int P_{j_p}(x,y)^{b_p}\,d\nu_{j_p}(y)\ge1.
+\]
+In this display $\nu_j$ is the reference law on the terminal side after $j$ steps. We work on finite spaces by Theorem~\ref{step} and its approximation argument.
+
+\emph{Lower bounds from conditional entropy.}
+Use a strictly positive kernel. Take the normalized weighted law on $S$ in the proof of Theorem~\ref{thm:LP}, with weights $f_P$. Denote its vertex and edge marginals by $\sigma_i,\sigma_{ik}$ and use the same $d_i,d_{ik}$ as there. Set $z_i=\E_{\sigma_i}\log f_P$ on the left and $z_i=0$ on the right.
+
+Fix a walk $i=i_0,\ldots,i_j$ in $S$. Form a random path starting with law $\sigma_i$ and at each step using the conditional law from $\sigma_{i_{\ell-1},i_\ell}$. Repeated visits use fresh samples. The final law is $\sigma_{i_j}$. Conditional on the starting state $x$, denote the endpoint law by $\lambda_x$ and the reference $j$-step law by $K_x$, with density $P_j(x,\cdot)$ relative to $\nu_j$. The chain rule for relative entropy and marginalization to the endpoint give
+\[
+ \E_{\sigma_i}D(\lambda_x\Vert K_x)
+ \le\sum_{\ell=1}^j c(i_{\ell-1},i_\ell).
+\]
+Indeed the expected conditional cost of each step is its edge cost minus the initial vertex cost. For any integer $b\ge2$, the variational bound at the endpoint gives
+\begin{align*}
+ \log\int P_j(x,y)^b\,d\nu_j(y)
+ &\ge b\E_{\lambda_x}\log P_j(x,y)-D(\lambda_x\Vert\nu_j)\\
+ &=(b-1)D(\lambda_x\Vert\nu_j)-bD(\lambda_x\Vert K_x).
+\end{align*}
+The first divergence on the last line averages to at least $d_{i_j}$ by convexity. The logarithm on the left is also nonnegative. Maximizing over walks and summing over the factors proves \eqref{eq:bounds}. The sufficiency argument of Theorem~\ref{thm:LP} now applies verbatim, since its only use of the bounds on $z_i$ was to make the entropy data admissible.
+
+\emph{Attaining the exponents.}
+Suppose the new test fails. Use the weighted target $Q_R$ on $S^+$ from the necessity proof of Theorem~\ref{thm:LP}. We claim that for each old left state $i$,
+\[
+ f_{Q_R}(i)\asymp R^{\sum_p B_{b_p,j_p}(i)},
+\]
+and for each new left state the rooted density is bounded independently of $R$. Indeed each one-step transition probability along an allowed edge is comparable to $R^{-c(i,j)}$, using the same cost formula on the new edges. The $j$-step transition probability to a reachable $k$ is comparable to the largest of these products over walks of length $j$ to $k$. Raising its density to the power $b$ and integrating at $k$ gives the exponent
+\[
+ (b-1)d_k-b\sum_{\ell=1}^j c(i_{\ell-1},i_\ell)
+\]
+for a walk of minimum cost ending there. Any walk visiting a new vertex has nonpositive exponent. From that vertex onward the costs sum to at least $d_k$, since $c(u,v)\ge d_v-d_u$ and the new vertex has value zero. The exponent zero is attained by moving along the attached path and staying among its new vertices. This proves the claim.
+
+At every left state put $f(i)=\max\{R^{z_i},f_{Q_R}(i)\}$, with $z_i=0$ at new states. By \eqref{eq:bounds} these weights are comparable to $R^{z_i}$, so the same strict score gap as in Theorem~\ref{thm:LP} yields $Z_T(Q_R,f)<Z_S(Q_R,f)$ for sufficiently large fixed $R$. Apply Lemma~\ref{lem:readout} and its extension to finite spaces. On each attached copy the rooted density depends only on the cell and converges to the assigned weight. On the connecting forest, conditional on the cells, the kernel factors integrate to the corresponding product of $Q_R$ entries by successively removing leaves, using the block means. Thus the strict violation persists for actual decorated densities.
+
+\emph{Size of the test.}
+For each $b$ use walk variables $W_{0,i}=(b-1)d_i$, and impose
+\[
+ W_{\ell,i}\ge W_{\ell-1,k}-b c(i,k)
+ \quad(k\sim i),\qquad W_{\ell,i}\ge0\quad(\ell\ge1).
+\]
+Their minimum values give the walk maxima truncated at zero, since the costs are nonnegative. Requiring $z_i\ge\sum_p W_{j_p,i}$ with the appropriate $b_p$ implements \eqref{eq:bounds} in the program of Corollary~\ref{cor:LP}. The number of variables and inequalities is polynomial for graphs given explicitly.
+\end{proof}
+
+\begin{corollary}\label{cor:decor}
+For any such $T,D$, the induced-Sidorenko property of $T[D]$ is decidable. It is equivalent to the tests in Theorem~\ref{thm:decor} with $S$ ranging over the induced marked subforests of $T$ with their inherited multiplicities.
+\end{corollary}
+\begin{proof}
+Every $S[D]$ is induced. Conversely, an induced subgraph retains some vertices of $T$. At a retained vertex, every surviving portion of an attached copy is dominated by its full rooted density by monotonicity at $r$. At an omitted vertex the remaining pieces of the copies are forests of density one. The comparison with the inherited $S[D]$ therefore suffices.
+\end{proof}
+
+In particular the number of tests in the corollary may grow exponentially. The polynomial bound in Theorem~\ref{thm:decor} is for each specified pair.
+
+
+\section{Identification of the leaves of a tree}\label{sec:levels}
+
+The decision procedure extends to branching within the attached graphs. Start with a tree of height $j\ge2$ with one top vertex at level $j$, all leaves at level zero, and $b_h\ge1$ children at each vertex of level $h$ for $1\le h\le j$. Assume $b_1=1$ and $b_j\ge2$. Identify all leaves as a single left vertex $r$. The first condition keeps the graph simple and the second ensures a cycle. Write $n_h$ for the number of vertices of level $h$ before identification, so $n_j=1$ and $n_{h-1}=b_h n_h$. Allow $D$ to be the union of one or more such graphs with just $r$ in common. The heights and branching numbers may differ across the constituent trees. Taking $b_1=\cdots=b_{j-1}=1$ gives the theta graphs of Section~\ref{sec:decorated}.
+
+\begin{theorem}\label{thm:layers}
+Theorem~\ref{thm:decor} and Corollary~\ref{cor:decor} hold for these $D$ with the following replacement for \eqref{eq:bounds}. For each constituent tree $p$ use its own parameters $j,n_h$. Define $B_p(i)$ as the maximum over walks $i=i_0,\ldots,i_\ell$ in $S$ of length $0\le\ell\le j$ of
+\begin{equation}\label{eq:walkscore}
+ \sum_{h=1}^{\ell}\big((n_{h-1}-n_h)d_{i_h}
+              -n_{h-1}c(i_{h-1},i_h)\big).
+\end{equation}
+Require $z_i\ge\sum_p B_p(i)$ at every old left vertex.
+\end{theorem}
+
+\begin{proof}
+\emph{Monotonicity at the identified leaves.}
+Fix the root state and consider one constituent tree after removing the leaves. Give each level-one vertex the function $g_1$ equal to the corresponding row of the kernel. Its mean is one. The conditional density of the complete subtree below a level-$h$ vertex, given its state, is $g_h=(P g_{h-1})^{b_h}$ for $h\ge2$, using the appropriate orientation of $P$. Write $N_1=1$ and $N_h=b_hN_{h-1}$ for the number of level-one vertices below it.
+
+For a connected induced portion with highest vertex at level $h$ and $m$ retained level-one vertices, its conditional density there is at most $g_h^{m/N_h}$. Indeed, if a child retains $a$ such vertices in its connected portion, the induction bound and concavity of the power $a/N_{h-1}$ give a contribution at most $(P g_{h-1})^{a/N_{h-1}}$. An absent child gives one. Multiplication proves the claim, starting from level one. A zeroth power means one.
+
+Integrating gives the upper bound $(\int g_h)^{m/N_h}$. Since $\int g_h\ge(\int g_{h-1})^{b_h}$, the bound is at most $(\int g_j)^{m/N_j}$. The sum of $m$ over all components is at most $N_j$, and $\int g_j\ge1$. Multiply first over components and then over the constituent trees to get monotonicity at $r$.
+
+\emph{The entropy bound.}
+Use the strictly positive kernel and the laws $\sigma_i,\sigma_{ik}$ from the proof of Theorem~\ref{thm:decor}. Fix a tree $p$ and a walk in \eqref{eq:walkscore}. Form a Markov chain $X=Y_0,\ldots,Y_j$ starting with law $\sigma_i$. For $h\le\ell$, take the conditional transition from the edge law $\sigma_{i_{h-1},i_h}$, using fresh randomness at repeated visits. Complete the chain to length $j$ with the reference transitions given by $P$. Write $\mu_h$ for the reference law on the side of $Y_h$. Put
+\[
+ a_h=\E_X D(\mathcal L(Y_h\mid X)\Vert\mu_h)
+\]
+and let $c_h$ be the expected conditional relative entropy of step $h$ against the reference transition. The chain rule gives $c_h=c(i_{h-1},i_h)$ for $h\le\ell$, and $c_h=0$ afterward. Convexity gives $a_h\ge d_{i_h}$ for $h\le\ell$.
+
+For each given $X$, assign states on the tree starting at its top with the conditional law of $Y_j$ given $X$. From level $h$ to level $h-1$, $h\ge2$, use the conditional law of $Y_{h-1}$ given $X,Y_h$, independently in different child branches. The identified leaves all have state $X$. This gives the required conditional marginal on each level and the required pair law on each edge.
+
+The variational lower bound for the expected logarithm of the rooted density of this constituent tree pays entropy cost $a_j$ at the top. Write $L_h=\E\log P(Y_{h-1},Y_h)$ with arguments ordered by side. At level one each edge contributes $L_1=a_1-c_1$. At higher levels the net contribution per edge is
+\[
+ L_h-\E D(\mathcal L(Y_{h-1}\mid X,Y_h)\Vert\mu_{h-1})
+ =a_h-a_{h-1}-c_h.
+\]
+Indeed, the expected conditional relative entropy of the pair given $X$ against the product reference law is $a_{h-1}+c_h+L_h$ in forward order by the Markov property. In reverse order it is $a_h$ plus the displayed conditional cost. These costs enter the relative entropy of the entire constructed law by the chain rule.
+
+There are $n_{h-1}$ edges at step $h$. Summing, including the top cost, gives
+\[
+ \sum_{h=1}^j \big((n_{h-1}-n_h)a_h-n_{h-1}c_h\big),
+\]
+which dominates \eqref{eq:walkscore} since $n_{h-1}\ge n_h$. Maximizing separately for each tree and adding the logarithms proves the asserted lower bound on $z_i$.
+
+\emph{Attaining the exponents.}
+Use the weighted target $Q_R$ of Theorem~\ref{thm:decor}. For one constituent tree fix the image $i$ of its identified leaves. The largest contribution to its rooted sum can be attained using the same state on every vertex of a given level. Indeed, for a given parent state all its child subtrees have identical choices with the same boundary condition at the leaves. Choose a common maximizing assignment recursively, starting at the top.
+
+There are only finitely many assignments independently of $R$. A level assignment is a walk of length $j$ in $S^+$. The state at level $h$ contributes mass comparable to $R^{-d_{i_h}}$ per vertex. An edge into this level contributes a kernel entry comparable to $R^{d_{i_h}-c(i_{h-1},i_h)}$. The resulting exponent is \eqref{eq:walkscore} with $\ell=j$ and costs extended to the new edges.
+
+Every old walk prefix may be completed with zero further contribution by moving to the attached path and staying among its two new vertices. Conversely, the first step into the new vertices contributes zero. Each later summand is at most $n_{h-1}d_{i_{h-1}}-n_h d_{i_h}$ since $c(u,v)\ge d_v-d_u$. These bounds telescope to a nonpositive sum from any new vertex. Thus $B_p(i)$ is exactly the exponent at old vertices and zero is the exponent at new vertices. Lemma~\ref{lem:readout} applies since removing $r$ leaves a forest. This completes the proof of necessity as in Theorem~\ref{thm:decor}.
+
+Finally use variables $W^p_{j,i}=0$ and for $h=j,\ldots,1$ impose
+\[
+ W^p_{h-1,i}\ge0,\qquad
+ W^p_{h-1,i}\ge
+ (n_{h-1}-n_h)d_k-n_{h-1}c(i,k)+W^p_{h,k}\quad(k\sim i).
+\]
+Their minimum values compute the walk maxima, allowing a stop at each step. Requiring $z_i\ge\sum_p W^p_{0,i}$ gives the claimed polynomial-size program. Monotonicity gives the induced comparison as in Corollary~\ref{cor:decor}.
+\end{proof}
+
+
+\section{One short odd path and several equal long paths}\label{sec:odd}
+
+The remaining case in Section~\ref{sec:theta} has just one shorter odd path. For odd $1\le k<L$ put
+\[
+ F=\Theta(k,\underbrace{L,\ldots,L}_{b}),\qquad
+ G=\Theta(\underbrace{L,\ldots,L}_{b}).
+\]
+For $b=1$ interpret $G$ as a single path. In this section we study the comparison
+\begin{equation}\label{eq:single}
+ \int P_k P_L^b \ \ge\ \int P_L^b
+\end{equation}
+for all normalized kernels. When $k>1$, this is equivalent to the induced-Sidorenko property of $F$. Indeed, under the probability law with density $P_k$ the mean of $P_L$ is the density of an even cycle, hence at least one. All comparisons retaining the short path follow by moment monotonicity, and the largest comparison without it is with $G$. For $k=1$, removing the single edge while retaining the two terminals is an additional comparison beyond induced subgraphs.
+
+\begin{theorem}\label{thm:posodd}
+Inequality \eqref{eq:single} holds for $b=1,2$. It also holds in either of the following ranges.
+\begin{enumerate}
+\item $b=3$ and $7k\le3L+4$.
+\item $k$ divides $L$, and either $b\le4$ or $b=5$ and $L/k\ge13$.
+\end{enumerate}
+More generally, put $m=(L-k)/2$ and $c=(k+bL+b-1)/2$. For $b\ge3$ a sufficient condition is
+\begin{equation}\label{eq:geo}
+ \left(1-\frac{b}{c}\right)^m\le\frac2b .
+\end{equation}
+For $k=1,L=3$, the bound $b\le4$ is exact.
+\end{theorem}
+
+We use two lower bounds on the same density. The first lengthens the short path by reflecting part of a walk. The second retains a single edge of the walk together with information about the initial state. That information matters when short transitions carry more of the initial state than the final endpoint does.
+
+\begin{lemma}\label{lem:type}
+Suppose a bigraph $J$ with at least one edge has $v$ vertices on each side and $e$ edges. Assume $t(J,W)\ge t(K_2,W)^e$ on all finite biregular bigraph targets. Let $P$ be a strictly positive normalized kernel on finite probability spaces with positive masses. Take jointly distributed finite random variables $(X,U,V)$, with $U,V$ taking values on the two sides, of reference laws $\mu,\nu$. Define
+\begin{align*}
+ a&=\E_X D(\mathcal L(U\mid X)\Vert\mu),\qquad
+ a'=\E_X D(\mathcal L(V\mid X)\Vert\nu),\\
+ d&=\E_X D(\mathcal L(U,V\mid X)\Vert P\,(\mu\otimes\nu)).
+\end{align*}
+Then
+\[
+ \log t(J,P)\ge I(X;U,V)+(e-v)(a+a')-ed.
+\]
+Here $I$ denotes mutual information and $H$ below denotes Shannon entropy, with natural logarithms.
+\end{lemma}
+\begin{proof}
+First take rational joint probabilities and let $n$ tend to infinity through multiples of a common denominator. For each word $x$ of length $n$ with empirical law $\mathcal L(X)$ take all words $u,v'$ having the prescribed empirical joint laws with $x$ on their respective sides. Keep an edge precisely when $(x,u,v')$ has empirical law $\mathcal L(X,U,V)$. Coordinate permutations preserving $x$ are transitive on each side, so this target is biregular.
+
+By the multinomial formula the logarithms of the two part sizes, divided by $n$, tend to $H(U\mid X),H(V\mid X)$. The corresponding limit for the edge count is $H(U,V\mid X)$. Thus the assumed inequality gives a homomorphism count with normalized logarithm at least
+\[
+ v\big(H(U\mid X)+H(V\mid X)\big)-eI(U;V\mid X)-o(1).
+\]
+Sum the counts over $x$. Given the words assigned along one fixed edge, the number of possible $x$ is at most $\exp(n H(X\mid U,V)+o(n))$. Removing this multiplicity therefore adds $I(X;U,V)$ to the lower bound.
+
+Each counted assignment in $t(J,P^{\otimes n})$ has normalized log weight
+\[
+ v(\E\log\mu(U)+\E\log\nu(V))+e\E\log P(U,V).
+\]
+Adding the terms and using $d=a+a'+I(U;V\mid X)-\E\log P(U,V)$ gives the result. Continuity extends it to all joint laws.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:posodd}]
+The cases $b=1,2$ follow from the even cycle moments as in Theorem~\ref{bicyclic}. Use finite strictly positive kernels. Write $L=k+2m$, put $e=k+bL$ and
+\[
+ \delta=(b+1)(k-1)/2,\qquad
+ c=(e+b-1)/2=b(m+1)+\delta .
+\]
+The number of vertices on each side of $F$ is $e-c$. Lemma~\ref{lem:type} applies to $F$, since Jensen under the law of density $P_k$ gives $t(F,P)\ge t(C_{k+L},P)^b\ge1$. A positive-density biregular target may be divided by its density to give such a kernel, with zero entries allowed by continuity.
+
+\emph{The tilted walk.}
+Take an alternating stationary walk $X=Y_0,Y_1,\ldots,Y_L=Y$ with transitions from $P$, multiplying its law by $P_L(X,Y)^{b-1}/t(G,P)$. Write $\mu_h$ for the reference law at step $h$. Let $A,B$ denote the relative entropies of the new marginal laws of $X,Y$ with respect to $\mu_0,\mu_L$. Set
+\[
+ a_h=\E_X D(\mathcal L(Y_h\mid X)\Vert\mu_h),\qquad
+ p=\E\log P_L(X,Y).
+\]
+Conditional on $X$ the tilted walk is Markov, since its change of law depends only on the final state. Write $u_h,v_h$ for the expected conditional relative entropies of the forward and reverse transitions across step $h$, always conditioning also on $X$, relative to the corresponding reference transitions. The expected conditional relative entropy of the edge against the reference edge law is therefore
+\[
+ a_{h-1}+u_h=a_h+v_h .
+\]
+With $U=\sum_{h=1}^L u_h$ the chain rule gives
+\begin{equation}\label{eq:tilt}
+ \log t(G,P)=(b-1)p-A-U=bp-A-a_L,\qquad a_L=p+U.
+\end{equation}
+The second expression uses the endpoint law of density $P_L^b/t(G,P)$. In particular $p\ge U/(b-1)$ since $t(G,P)\ge1$.
+
+Write $J=\{k+1,\ldots,k+m\}$ and $K=\{k+m+1,\ldots,L\}$. Use $U_J,U_K,V_K$ for the corresponding sums of $u_h,v_h$. Put $\Delta=\log t(F,P)-\log t(G,P)$.
+
+\emph{Reflection.}
+For given $X$ take the terminal variable of the short path to have the conditional law of $Y_k$. The relative entropy against the reference $k$-step endpoint law is at most $\sum_{h\le k}u_h$ in expectation, by using the first $k$ steps. For the reference $L$-step endpoint law use the first $k+m$ steps, followed by the $m$ reverse transitions in $J$ conditional on $X$. This also ends with the conditional law of $Y_k$. The expected cost is at most $\sum_{h\le k+m}u_h+\sum_{h\in J}v_h$. Both bounds are applications of marginalization from a path to its endpoint.
+
+The resulting lower bounds on $\E\log P_k(X,Y_k)$ and $\E\log P_L(X,Y_k)$ are $a_k$ minus the respective costs. Subtracting the endpoint entropy $A+a_k$ in the variational lower bound gives
+\[
+ \log t(F,P)\ge b a_{k+m}-A-(b+1)\sum_{h\le k}u_h-2b U_J .
+\]
+Here $a_k-a_{k+m}=\sum_{h\in J}(v_h-u_h)$. Since $a_{k+m}=a_L-U_K+V_K$, \eqref{eq:tilt} yields
+\begin{equation}\label{eq:refl}
+ \Delta\ge p-(b-1)U_J+U_K+b V_K .
+\end{equation}
+
+\emph{Averaging the conditional edge bound.}
+For $h\in K$ apply Lemma~\ref{lem:type} with the initial variable $X$ and the edge $(Y_{h-1},Y_h)$ in the prescribed order of parts. Put $d_h=D(\mathcal L(Y_h)\Vert\mu_h)$. The mutual information term is at least $a_h-d_h$. Moreover
+\[
+ d_h\le B+\sum_{j>h}v_j,
+\]
+since each unconditional backward transition has expected cost at most the corresponding conditional cost by convexity, and marginalization to the earlier endpoint gives $d_{j-1}\le d_j+v_j$. Consequently
+\begin{align*}
+ \log t(F,P)
+ &\ge a_h-d_h+c(a_{h-1}+a_h)-e(a_h+v_h)\\
+ &=b a_h-d_h-c u_h-(e-c)v_h.
+\end{align*}
+Using $a_h=a_L+\sum_{j>h}(v_j-u_j)$ in \eqref{eq:tilt} gives
+\[
+ \Delta\ge p+A-B+(b+1)U
+   +\sum_{j>h}\big((b-1)v_j-bu_j\big)-c u_h-(e-c)v_h .
+\]
+Average over $h\in K$. Each $u_j$ occurs in at most $m-1$ of the negative tail sums. Discarding the positive tail sums yields
+\begin{equation}\label{eq:edgeaverage}
+\begin{split}
+ \Delta\ge{}& p+A-B+(b+1)(U-U_K)\\
+ &-(b-1+\delta/m)U_K
+ -\big(b+(1+\delta)/m\big)V_K .
+\end{split}
+\end{equation}
+
+For $b=3$ add three times \eqref{eq:refl} to \eqref{eq:edgeaverage}. Since $4p\ge2U$,
+\[
+ 4\Delta\ge A-B+6\sum_{h\le k}u_h
+ +(3-\delta/m)U_K+\big(6-(1+\delta)/m\big)V_K .
+\]
+The hypothesis $7k\le3L+4$ is exactly $\delta\le3m$. The coefficients are nonnegative. Repeat with the two sides reversed and add to cancel $A-B$. The reversed tilted walk has the same endpoint density with the arguments transposed.
+
+For $b=4$ and $k=1$, add twice \eqref{eq:refl} to \eqref{eq:edgeaverage}. We have $\delta=0$ and $3p\ge U$, so
+\[
+ 3\Delta\ge A-B+6u_1+(4-1/m)V_K .
+\]
+Again reverse the walk and add. For $b=3,4$ and $k$ dividing $L$, apply the result for short length one to the normalized kernel $P_k$ and odd long length $L/k$. The alternating walks then give exactly \eqref{eq:single}. 
+\emph{Geometric averaging.}
+For $b\ge3$ put $r=b/(b-2)$ and $C=b^2/(b-2)$. Number the last $m$ steps from one to $m$ and assign probabilities
+\[
+ w_j=\frac{(1-b/c)^{j-1}}{\sum_{s=0}^{m-1}(1-b/c)^s},
+ \qquad S_{j-1}=\sum_{s<j}w_s.
+\]
+Under \eqref{eq:geo} we have $cw_j+bS_{j-1}=b/(1-(1-b/c)^m)\le C$. Average the individual conditional edge bounds with these weights, add $r$ times \eqref{eq:refl} and use $(1+r)p\ge2U/(b-2)$. The coefficients of forward costs on the first $k$ steps are positive and those on $J$ vanish. On the $j$th step of $K$ the coefficients of the forward and reverse costs are respectively
+\[
+ C-cw_j-bS_{j-1},\qquad C-(e-c)w_j+(b-1)S_{j-1}.
+\]
+Both are nonnegative since $e-c\le c$. Reversing the walk cancels $A-B$ as before. When $k=1$, the left side of \eqref{eq:geo} is $(m/(m+1))^m$, decreasing in $m$, and $(6/7)^6<2/5$. This gives $b=5$ for odd $L\ge13$ and hence for all odd integer ratios $L/k\ge13$ by the same substitution.
+
+The sharpness at $k=1,L=3$ follows from Theorem~\ref{thm:many} below.
+\end{proof}
+
+
+When a single shorter path has length greater than one, deleting it is an admissible comparison. It can already fail for five identical long paths and one shorter path. The next construction uses many copies of a chain with small endpoint masses. A walk visiting one of a fixed number of additional states has bounded density. A walk staying in its own chain can have very large density, and only the longer walks can connect the two extreme states.
+
+\begin{theorem}\label{thm:many}
+Consider odd lengths $1\le k<L$ and let $b$ be the number of paths of length $L$ in $\Theta(k,L,\ldots,L)$. If
+\[
+ (b-1)(k+b-1)>bL+2,
+\]
+the ratio of the right side of \eqref{eq:single} to its left side is unbounded. For $k>1$ the bigraph therefore fails to be induced-Sidorenko. In particular $\Theta(3,5,5,5,5,5)$ fails.
+\end{theorem}
+\begin{proof}
+Choose a real number $D$ with
+\[
+ \frac{bL+2}{b-1}<D<k+b-1 .
+\]
+Take $R\to\infty$ and $N=\lceil R^{D-2}\rceil$. Make $N$ disjoint copies of a path with levels $0,\ldots,L$. Set $d_0=d_L=D$ and $d_i=D-2$ for $0<i<L$. We construct a symmetric joint law using symmetric ordered masses. Each chain vertex of level $i$ should have row mass $R^{-d_i}$ before normalization. For each edge of its chain joining levels $i,j$ use mass
+\[
+ \tfrac14 R^{-1-(d_i+d_j)/2}
+\]
+in each direction. Since $|d_i-d_j|\le2$, these edges consume at most half of each prescribed mass. Send the remainder to a single additional state $u_i$ shared by the whole level, putting the same mass in the reverse direction. Give $u_i$ a loop of mass one. Divide all masses by their sum, bounded above and below by positive constants independent of $R$. Write $\mu$ for the marginal law and $P$ for the density of the joint law relative to $\mu\otimes\mu$. We use the same space on both sides of the bigraph.
+
+Write $P_h=A_h+B_h$, separating walks staying in one chain from those visiting some $u_i$. For $h=k,L$ we have $B_h=O(1)$ uniformly. Indeed the portion visiting $u_i$ at a prescribed time is at most $1/\mu(u_i)$, since by reversibility the transition probability from $u_i$ to any $y$ after any number of steps is at most $\mu(y)/\mu(u_i)$. There are only boundedly many choices of time and additional state.
+
+For states $x,y$ in one chain at levels $i,j$ linked by a chain walk of length $h$,
+\[
+ A_h(x,y)\asymp R^{(d_i+d_j)/2-h}.
+\]
+Each step from $i$ to $j$ has probability $\tfrac14 R^{-1+(d_i-d_j)/2}$, so the exponents telescope before division by the terminal mass. All other $A_h$ values vanish. The pairs at extreme levels of a common chain therefore give
+\[
+ \int P_L^b\ \gtrsim\ N R^{-2D+b(D-L)}
+ \asymp R^\gamma,\qquad \gamma=(b-1)D-bL-2>0.
+\]
+
+For the original density $\int P_kP_L^b$, the terms using only $B_L$ for the long walks are bounded, since $\int P_k=1$. By $(u+v)^b\le 2^{b-1}(u^b+v^b)$ for nonnegative summands, it suffices to estimate $\int P_k A_L^b$. The two extreme levels cannot contribute since no walk of length $k$ connects them even with the additional states. For every remaining contributing pair $d_i+d_j\le2D-2$, since $L$ is odd. Put $d=(d_i+d_j)/2$. Summing over the $N$ chains at these levels gives at most a constant times
+\[
+ R^{D-2-2d+b(d-L)}(1+R^{d-k})
+ \le R^{\gamma-(b-2)}+R^{\gamma+D-k-(b-1)} .
+\]
+Both exponents are strictly smaller than $\gamma$. There are only finitely many levels and the asserted ratio tends to infinity.
+\end{proof}
+
+\section{Random maps of marked trees}\label{sec:randommaps}
+
+We first give a combinatorial form of Theorem~\ref{thm:LP} in its
+first range. We then specialize it to the joining paths of
+Section~\ref{sec:lengths}. This will explain why even a tree whose
+joining paths have a common even length can fail the induced comparison.
+
+Let $A,B$ be marked bigraph forests, with $B$ nonempty, and let
+$\rho>0$ be rational. As before $B^+$ has a private path $ii'i''$
+at every vertex $i$ of $B$. For a part-preserving homomorphism
+$\pi:A\to B^+$ write $X_i$ for the size of the preimage of $i$,
+$M_i$ for the number of marks there including multiplicity, and
+$Y_e$ for the number of edges mapping to $e$. For $C\subseteq V(B)$
+put
+\[
+ k_C(\pi)=\#\text{ components of } A[\pi^{-1}(C)] .
+\]
+
+\begin{proposition}\label{prop:randommaps}
+The inequality $Z_A(P,f)\ge Z_B(P,f)^\rho$ for all normalized $P$
+and all $f\ge0$ holds if and only if there is a random such $\pi$
+taking all marks to old vertices and satisfying
+\begin{align*}
+ \E M_i&=\rho m_i &&(i\in V(B)),\\
+ \E Y_e&\le\rho &&(e\in E(B)),\\
+ \E k_C(\pi)&\le\rho &&(\varnothing\ne C\subseteq V(B),
+                                \ B[C]\text{ connected}).
+\end{align*}
+Here $m_i$ is the multiplicity of $i$ in $B$.
+\end{proposition}
+\begin{proof}
+Write $\rho=p/q$ with positive integers $p,q$. Apply
+Theorem~\ref{thm:LP} to $q$ copies of $A$ and $p$ copies of $B$.
+For the necessity direction use identical data on all copies of $B$.
+The maximum on $q$ copies is $q$ times the maximum for one copy,
+since every component can be sent to any target copy. Hence
+\[
+ \max_\pi L_A(\pi)\ge\rho L_B(\mathrm{id}).
+\]
+Conversely this score condition suffices by the entropy proof for a
+single copy of $B$, which gives $L_B(\mathrm{id})=\log Z_B$ and
+$L_A(\pi)\le\log Z_A$. We may assume there is an eligible map.
+
+Write $d_{ij}=\max(d_i,d_j)+b_{ij}$ with $b_{ij}\ge0$ on old
+edges. The same formula on private edges uses $b=0$. For
+$C_t=\{i\in V(B):d_i\ge t\}$ and $t>0$, the score equals
+\[
+ L_A(\pi)=\sum_i M_i z_i-\sum_{e\in E(B)}Y_e b_e
+               -\int_0^\infty k_{C_t}(\pi)\,dt.
+\]
+Indeed the vertex and edge terms left after removing $b$ equal the
+negative sum of the vertex values plus the sum of the edge minima.
+At each threshold the difference counts components, since every
+induced subgraph of $A$ is a forest. This proves sufficiency of the
+random map conditions by adding over components of $B[C_t]$.
+
+For necessity one must allow all the component bounds simultaneously.
+Every $k_C$ is linear in the occupancy counts,
+\[
+ k_C=\sum_{i\in C}X_i-\sum_{e\in E(B[C])}Y_e .
+\]
+If the convex hull of the vectors $(M_i,Y_e,k_C)$ misses the closed
+convex set given by the displayed conditions, strict separation gives
+a linear functional
+$\sum_i M_i z_i-\sum_e Y_e b_e-\sum_C a_C k_C$ with $b_e,a_C\ge0$
+whose maximum on the hull is below its value at the required bounds.
+The signs follow from finiteness of the infimum on that set.
+To realize this functional take $d_i=\sum_{C\ni i}a_C$ and
+\[
+ d_{ij}=b_{ij}+\sum_{C\,\mid\,C\cap\{i,j\}\ne\varnothing}a_C .
+\]
+These data satisfy both edge bounds. Substitution gives the
+separating functional exactly, including the prescribed private edges.
+Its value on the bounds is $\rho L_B(\mathrm{id})$, contradicting the
+score condition.
+\end{proof}
+
+When all marks are simple, a useful consequence is that no unmarked
+vertex can map to an old marked vertex with positive probability.
+Indeed $\E X_i=\E k_{\{i\}}\le\rho$ while the expected number of
+marks at such an $i$ already equals $\rho$.
+
+\section{Joining paths of different even lengths}\label{sec:walkmaps}
+
+Give every edge $e$ of a tree $T$ an even length $h_e\ge2$. Write
+$\widehat T$ for the tree obtained by replacing each edge by a path
+of the given length and marking the original nodes once, all on the
+left. Its marked density is $Z_{\widehat T}(P,f)$. Consider the condition
+\begin{equation}\label{eq:spanning}
+ Z_{\widehat T}(P,f)\ge Z_{\widehat S}(P,f)
+ \quad\text{for every spanning subforest }S\text{ of }T
+\end{equation}
+for all normalized $P$ and all nonnegative $f$. All original nodes
+are retained in $S$.
+
+\begin{lemma}\label{lem:normalized}
+Condition~\eqref{eq:spanning} is equivalent to
+\[
+ Z_{\widehat T}(P,f)^{1/m}\ge Z_{\widehat U}(P,f)^{1/n},
+ \qquad m=|V(T)|,\quad n=|V(U)|,
+\]
+for every nonempty connected subtree $U$ of $T$.
+\end{lemma}
+\begin{proof}
+Multiply the inequalities for the components to obtain
+\eqref{eq:spanning}. In the other direction suppose some positive
+test violates the normalized inequality. By scaling $f$ we may take
+$Z_{\widehat T}=1$, whence $Z_{\widehat U}>1$.
+Take two closed classes of equal mass on each side. Within one use
+the $k$-fold tensor powers of the kernel and the activity, and in
+the other use the constant kernel and activity one. This means the
+global kernel vanishes across classes and is twice the conditional
+kernel within each class. Since a tree has one more vertex than edges,
+a connected subtree $A$ now has value $(1+Z_{\widehat A}^k)/2$.
+The new value for $T$ is one, but the value for the forest consisting
+of $U$ and the remaining isolated nodes tends to infinity. Continuity
+handles zero entries.
+\end{proof}
+
+Fix $U$ as in the lemma and set $\rho=m/n$. We describe maps using
+only the given paths. Send each node of $T$ to a node of $U$.
+Send each joining path of $T$ to a walk of the same length between
+its two image nodes, with one of the following choices.
+\begin{enumerate}
+\item Stay on a single joining path of $U$, visiting its endpoints
+only at the initial and final times. The two ends of the walk may
+coincide.
+\item If both images are the same node $i$, use the private path
+$ii'i''$, visiting $i$ only at the initial and final times.
+\end{enumerate}
+A walk of the second kind exists at every even length. The load of
+a segment is the total number of traversals, in either direction,
+of one edge of a subdivided path of $U$. Its first and last segments
+are the two incident with original nodes.
+
+\begin{theorem}\label{thm:walkmaps}
+Condition~\eqref{eq:spanning} holds exactly when for every nonempty
+connected subtree $U$ there is a random map as just described with
+the following properties.
+\begin{enumerate}
+\item The expected number of nodes sent to any given node is $\rho$.
+\item The expected load of each segment is at most $\rho$, with
+equality for the first and last segments of every joining path.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{lem:normalized} and Proposition~\ref{prop:randommaps}
+with $A=\widehat T$ and $B=\widehat U$. All marked vertices go to
+marked vertices almost surely, and no unmarked vertex can visit a
+marked vertex. For an old vertex $i$ let $x_i=\E X_i$, and for an old
+segment $e$ let $y_e=\E Y_e$. Put
+\[
+ a_i=\rho-x_i\ge0,\qquad b_e=\rho-y_e\ge0.
+\]
+We have $a_i=0$ at every original node. For a connected set $C$
+of old vertices the last condition of Proposition~\ref{prop:randommaps}
+is exactly
+\begin{equation}\label{eq:componentslack}
+ \sum_{e\in E(B[C])} b_e\le\sum_{i\in C}a_i .
+\end{equation}
+
+Consider one joining path $v_0,\ldots,v_L$ in $B$ and number its
+segments $1,\ldots,L$. For $0<j<L$ let $u_j$ be the expected number of
+traversals of the first private edge at $v_j$. Every preimage of
+$v_j$ has degree two. Counting incidences gives
+\[
+ 2a_{v_j}=b_j+b_{j+1}-u_j .
+\]
+Apply \eqref{eq:componentslack} to the entire path. Since both endpoint
+deficits vanish, summation shows
+\[
+ \sum_{j=1}^L b_j\le
+ \sum_{j=1}^L b_j-\tfrac12\left(b_1+b_L+
+                              \sum_{j=1}^{L-1}u_j\right).
+\]
+All terms in parentheses vanish. Thus internal private paths are never
+used, and each end segment has the asserted expected load. Since the
+original nodes can be visited only by original nodes, all walks have
+one of the two stated forms.
+
+Conversely, start with the prescribed distribution of walks. The
+identity for $a_{v_j}$ holds with $u_j=0$. Each internal segment
+deficit is therefore split evenly between its endpoints, and end
+segments have zero deficit. This proves \eqref{eq:componentslack} for
+every connected $C$. All conditions of the proposition follow.
+\end{proof}
+
+For a specified pair, there is a polynomial-size linear description
+when the paths are given explicitly. Prescribe possible images at
+each vertex of $\widehat T$, excluding marked images at unmarked
+vertices and allowing private vertices only at original nodes of
+$\widehat U$. Use vertex probability vectors and joint probability
+tables at adjacent pairs, requiring their marginals to agree and
+their support to consist of edges of the target. These tables glue
+along the tree by sampling a root and then the conditional laws of
+its children recursively. Both expectations in the theorem are
+linear in the tables.
+
+\begin{corollary}\label{cor:equalmaps}
+Suppose the lengths have a common even value. Condition~\eqref{eq:spanning}
+is independent of this value. It holds if and only if for every nonempty connected subtree $U$ there is a random map $\phi:V(T)\to V(U)$ sending adjacent nodes
+to equal or adjacent nodes, with
+\begin{align*}
+ \E|\phi^{-1}(i)|&=\rho &&(i\in V(U)),\\
+ \E\sum_{v:\phi(v)=i}\deg_T(v)&\ge \rho\deg_U(i)
+                                      &&(i\in V(U)),\\
+ \E|\{uv\in E(T):\{\phi(u),\phi(v)\}=\{i,j\}\}|
+    &\le \rho &&(ij\in E(U)).
+\end{align*}
+\end{corollary}
+\begin{proof}
+A walk between distinct original nodes must traverse their joining
+path directly. At a given node $i$, the expected total load on its
+incident end segments is $\rho\deg_U(i)$. Each traversal there uses
+one incidence at an original preimage node, proving the inequalities.
+
+Conversely let $t_{ij}$ be the expected number of edges sent across
+$ij$. Route these edges directly. At node $i$ the expected number
+of contracted edges is
+\[
+ \tfrac12\left(\E\sum_{\phi(v)=i}\deg_T(v)-\sum_{j\sim i} t_{ij}\right)
+       \ge\tfrac12\sum_{j\sim i}(\rho-t_{ij}).
+\]
+Thus we may independently assign each contracted edge at $i$ to a
+neighbor $j$ so the expected number assigned to $j$ is
+$(\rho-t_{ij})/2$. Divide these amounts by the expected number of
+contracted edges to get fixed probabilities, assigning any remainder
+to a private path. When this expectation vanishes there is nothing to
+assign. An edge assigned to $j$ runs halfway to $j$ and returns.
+The two halves of the joining path receive precisely the missing
+expected loads from their respective ends. Theorem~\ref{thm:walkmaps}
+applies.
+\end{proof}
+
+The necessity argument uses only the end-segment loads. Even for unequal lengths, a walk between distinct nodes crosses their entire joining path at least once. Thus whenever the test holds with any choice of even lengths, it also holds with every common even length.
+
+Selecting a uniform random node of $T$ independently
+of $\phi$ gives a uniform image on $U$ whose conditional expected
+preimage degree at $i$ is at least $\deg_U(i)$. Hence for every real
+$s$,
+\[
+ \frac1m\sum_{v\in V(T)}(\deg_T(v)-s)_+
+   \ge\frac1n\sum_{i\in V(U)}(\deg_U(i)-s)_+ .
+\]
+This follows by conditional Jensen. If $T$ has a unique vertex of
+maximum degree $\Delta\ge2$, take $s=\Delta-1$ and $U$ the star
+formed by that vertex and its neighbors. The inequality gives
+$m\le\Delta+1$. Thus among such trees only stars pass the test.
+In particular a three-leaf star with one arm subdivided once fails,
+even though every threshold forest has isomorphic components.
+
+Paths do pass the test at a common even length. Normalize the activity to have mean one and use it as a density for the node law. The $2r$-step kernel is the Gram matrix of the $r$-step transition densities, so its operator $A$ on the space with this node law is positive semidefinite. The path of order $k$ gives $\la 1,A^{k-1}1\ra$. These moments are log convex and the first moment $\la 1,A1\ra$ is at least one by Jensen applied to the mean transition density. The $k$-th roots of the path values are therefore nondecreasing, as required by Lemma~\ref{lem:normalized}.
+
+\begin{corollary}\label{cor:joinapplication}
+In the setting of Theorem~\ref{thm:length}, the induced-Sidorenko
+property implies the random map conditions of Theorem~\ref{thm:walkmaps}.
+Conversely, suppose copies of the same rooted bridgeless bigraph $D$
+with an edge are joined at their roots by the prescribed even paths.
+If $D$ is induced-Sidorenko and monotone at its root, the random map
+conditions suffice.
+\end{corollary}
+\begin{proof}
+The independent choice of the vertex law from
+Theorem~\ref{thm:length} gives \eqref{eq:spanning} for symmetric
+normalized kernels on uniform spaces. Indeed normalize $f$ by its
+mean, which affects both sides by the same factor. Arbitrary finite
+symmetric reference laws follow by approximating the symmetric
+joint edge law by rational symmetric laws, using their own marginals
+as reference and splitting atoms into equal clones.
+
+To pass to a bigraph test $P$ put the two sides in a symmetric
+space with mass one half each. The kernel has value $2P$ across
+the sides, using the prescribed order, and vanishes within each side.
+Double the activity on the left and put it equal to zero on the right.
+For a tree with $a$ marks, all supported on the left, the resulting
+factor is $2^{a-1}$ since only one orientation contributes. Applying the
+comparison to tensor powers of the original test and taking roots
+eliminates the fixed factor for each component. We obtain
+\eqref{eq:spanning} and hence necessity.
+
+For sufficiency consider an arbitrary induced subgraph. At each
+retained root use monotonicity to replace the surviving portion by the
+full rooted density $f$. At each removed root the remaining portion
+has density at most $\int f$ by the induced-Sidorenko property of $D$.
+Replace it by an isolated complete marked node. Remaining pieces of
+broken paths integrate to one, so \eqref{eq:spanning} gives the result.
+\end{proof}
+
+\section{Marked subtrees at every distance threshold}\label{sec:truncation}
+
+The equal-size condition of Theorem~\ref{thm:length} can be strengthened
+to isomorphism preserving all joining lengths. We prove a more general
+assertion which also detects the failure of monotonicity at a terminal
+of a theta graph.
+
+\begin{theorem}\label{thm:truncation}
+Let $F$ be a tree with simple marks in one part, at least one mark
+in total. Suppose $Z_F(P,f)\ge Z_A(P,f)$ for every induced subforest
+$A$ retaining all marks, every finite normalized $P$ and every
+nonnegative activity $f$. For an integer $r\ge0$ retain the vertices
+at distance at most $r$ from a mark. Within each resulting component
+take the minimal subtree spanning its marks. These minimal subtrees
+are pairwise isomorphic as marked trees.
+\end{theorem}
+\begin{proof}
+Write $m$ for the number of marks and $h(v)$ for distance to the
+nearest mark. Adjacent values differ by one since the marks lie in
+one part. Put $F_r=F[\{h\le r\}]$.
+
+\emph{Forcing the distance levels.}
+Use a path with levels $0,\ldots,r+2$, assigning even levels to
+the side containing the marks. For $0\le j\le r$ put
+$d_j=B^{r-j}$ with $B>2|V(F)|+2$ and set $d_{r+1}=d_{r+2}=0$.
+The edge $j,j+1$ has mass $R^{-d_j}$ for $0\le j\le r+1$.
+Normalize the masses to sum one and take the density kernel against
+the resulting marginal laws. The reference masses $p_j$ are
+asymptotic to $R^{-d_j}$ with leading constant one, also at the last
+two levels. Give each mark the activity $\ind_{\{j=0\}}/p_0$.
+
+A contributing assignment $\alpha$ maps every mark to level zero and
+each adjacent pair to consecutive levels. Put
+$A_j=\{v:\alpha(v)\le j\}$ and let $k_j$ count the components of
+$F[A_j]$. The exponent of its contribution is
+\[
+ md_0-\sum_v d_{\alpha(v)}
+    +\sum_{uv\in E(F)}\min(d_{\alpha(u)},d_{\alpha(v)})
+   =md_0-\sum_{j=0}^r(d_j-d_{j+1})k_j .
+\]
+The equality uses the forest identity $|V|-|E|=k$ at each level.
+There is a unique maximizing assignment. It follows $h$ through $r$
+and alternates the last two levels thereafter. Indeed
+$\alpha(v)\le h(v)$ with matching parity. At the first $j\le r$
+where $A_j$ differs from $\{h\le j\}$, its extra vertices have
+level $j$ and $h(v)\ge j+2$. They have no neighbor at level $j-1$,
+and none at their own level. They increase $k_j$ by at least one,
+a loss larger than all possible gains at higher levels by the choice
+of $B$. The remaining levels are forced by parity. On $F_r$ the
+same argument gives exactly the same maximum exponent.
+
+\emph{Recovering the components.}
+Use two closed classes of equal masses. In class $a=1,2$ tensor each
+level edge $j,j+1$ for $j<r$ with an arbitrary symmetric normalized
+kernel $U_a$ on a finite uniform space. Tensor all later level edges
+with the constant kernel one. Multiply the activity by $\lambda_a w_a$
+on the new coordinate, with $\lambda_a>0$ and $w_a$ strictly positive.
+All conditional row and column means remain one. Double each kernel
+within its own class and put zero across classes.
+
+For each component $C$ of $F_r$ with $m_C$ marks write
+$B_C(a)=\lambda_a^{m_C} Z_C(U_a,w_a)$. The unique maximizing level
+assignment has leading constant one. Its additional factors occur
+exactly in $F_r$, so comparing $F$ with $F_r$ at the leading order gives
+\[
+ \frac{\prod_C B_C(1)+\prod_C B_C(2)}{2}
+   \ \ge\ \prod_C\frac{B_C(1)+B_C(2)}{2}.
+\]
+Choose the ratio $\lambda_1/\lambda_2$ so the two products on the left
+coincide. The geometric mean inequality on the right forces equality
+of $B_C(1)$ and $B_C(2)$ for every $C$. Take $U_2=w_2=1$. Thus the
+densities $Z_C(U,w)^{1/m_C}$ coincide for all $C$, first for positive
+$w$ and then by continuity for nonnegative $w$.
+
+Deleting unmarked leaves does not alter the marked densities. Denote
+the resulting minimal trees by $C^*$. For $C,D$ we have identical
+marked densities for the forest of $m_D$ disjoint copies of $C^*$ and
+the forest of $m_C$ copies of $D^*$. Use
+\[
+ U=1+\epsilon C_q\otimes Z,\qquad
+ w(x,y)=q\ind_{\{x=1\}}g(y),\qquad C_q(x,x')=q\ind_{\{x=x'\}}-1,
+\]
+where $Z$ is an arbitrary symmetric matrix on a sufficiently large
+uniform space, $g>0$, and $\epsilon>0$ is sufficiently small. For a
+minimal tree with $s$ marks the microstate integral in the full-edge
+term is $q^{s-1}+O(q^{s-2})$. Indeed expand the $C_q$ factors.
+For an active edge set leaving $k$ components containing marks, the
+unsigned term is $q^{s-k}$ by assigning a common coordinate to each
+component. Every proper subset gives $k\ge2$ since each edge separates
+marks. For an isolated mark the integral is one.
+
+For large $q$ the highest power of $\epsilon$ in each forest polynomial
+is therefore its number of edges. Its coefficient is a positive
+constant times the unrestricted marked homomorphism polynomial in
+$Z,g$ for that forest. Every vertex belongs to an edge or carries a
+mark. Thus the maximum number of distinct indices in a monomial is the
+number of vertices and is attained by an injective assignment.
+Reading its unordered edge pairs and marked indices in both polynomials
+gives a marked isomorphism of the forests. Their component counts
+agree, so $m_C=m_D$ and $C^*,D^*$ are isomorphic. The marks determine
+the named parts.
+\end{proof}
+
+\begin{corollary}\label{cor:thresholdiso}
+In Theorem~\ref{thm:length} the components of $T_{<t}$ are pairwise
+isomorphic as trees with their joining lengths, for every real $t$.
+\end{corollary}
+\begin{proof}
+Use Corollary~\ref{cor:joinapplication} and Theorem~\ref{thm:walkmaps}.
+Every induced subforest of $\widehat T$ retaining all marks reduces
+by deletion of unmarked leaves and unmarked components to a spanning
+subforest with its joining paths. In the radius-$r$ truncation precisely
+the paths of length at most $2r$ remain complete. The minimal subtrees
+therefore recover the corresponding components with their lengths,
+by reading the chains between successive marks. These thresholds give
+all desired forests since every length is even.
+\end{proof}
+
+\section{Monotonicity at a terminal of a theta graph}\label{sec:terminal}
+
+\begin{theorem}\label{thm:terminal}
+For $d\ge2$, let $\ell_1\le\cdots\le\ell_d$ be positive integers of the same
+parity with at most one equal to one. At either common terminal the
+theta graph is monotone exactly in the following cases.
+\begin{enumerate}
+\item $d=2$,
+\item $d=3$ and $\ell_2=\ell_3$,
+\item $d\ge4$ and either all lengths agree or $\ell_1=1$ and
+$\ell_2=\cdots=\ell_d$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+
+Remove the fixed terminal and mark its neighbors. The remaining tree
+is a star of arms of lengths $a_j=\ell_j-1$ with the ends marked.
+A zero arm means a mark at the center. By Proposition~\ref{prop:rooted}
+we may test this tree with arbitrary nonnegative mean-one activity
+$f$ on the marked side. In the symmetric case put $g_j=P^{a_j}f$.
+The full value is $\int\prod_j g_j$. In the bipartite case use
+the corresponding alternating operators throughout. Every retained
+center leaves a subproduct, including the direct arm when present,
+and removal of the center leaves value one.
+
+For two arms the value is $\|P^{(a_1+a_2)/2}f\|_2^2\ge1$.
+If all lengths agree use monotonicity of moments. If $d=3$ and
+$a_1\le a_2=a_3$, write $g=g_1$ and $h=g_2$. Then
+\[
+ \int gh^2\ge(\int gh)^2,\qquad
+ \int gh=\|P^{(a_1+a_2)/2}f\|_2^2\ge\int h^2\ge1,
+\]
+by Jensen under the probability law of density $g$ and contraction
+under each reference step. These inequalities dominate every subproduct.
+If $a_1=0$ and all other arms agree, all permitted subproducts
+retaining the center include $g=f$. Use monotonicity of the moments
+of $h$ under this law, since its mean there is at least one.
+
+If $a_2<a_d$, apply Theorem~\ref{thm:truncation} with
+$r=(a_1+a_2)/2$. The first two marks lie in one component, whereas
+the last mark is isolated from every other mark, a contradiction.
+Two radius-$r$ balls of these marks are joined in their induced union
+precisely when their centers are at distance at most $2r$, since
+all distances between marks are even.
+
+It remains to rule out one short arm of length $a>0$ and $b\ge3$
+long arms of common length $L>a$, measured after deleting the terminal.
+Note $L-a\ge2$ is even. Choose
+\[
+ b/(b-1)<q<2,\qquad D_a=4,\qquad
+ D_j=(b+2)D_{j+1}\quad (0\le j<a).
+\]
+Build a symmetric stationary transition from unordered edge masses,
+regarded as symmetric ordered masses and normalized by their sum.
+Let $0,1,\ldots,a=x$ be a path whose edge from $j$ to $j+1$ has
+mass $R^{-D_j}$. At $x$ attach two private paths $xuv$ and $xyz$,
+with respective edge masses
+\[
+ R^{-D_a},\ 1,\qquad R^{-D_a-1},\ R^{-q}.
+\]
+The total mass is bounded above and below by positive constants.
+Write $\mu$ for the normalized vertex law and $P$ for the corresponding
+kernel. Thus $\mu(j)\asymp R^{-D_j}$ on the initial path,
+$\mu(y),\mu(z)\asymp R^{-q}$ and $\mu(u),\mu(v)\asymp1$.
+Use $f=\ind_{\{0\}}/\mu(0)$. By reversibility,
+$g=P^af$ and $h=P^Lf$ are the densities of the walk started at zero
+at times $a$ and $L$.
+
+The direct walk to $x$ has probability bounded below, and the next step
+to $y$ has probability comparable to $R^{-1}$. Thereafter alternating
+between $y,z$ has probability bounded below for the fixed remaining
+time. Thus $h(z)\gtrsim R^{q-1}$ and
+\[
+ \int h^b\gtrsim R^{(b-1)q-b}\longrightarrow\infty.
+\]
+We show that $\int gh^b$ remains bounded. For $j<a$, any walk ending
+at $j$ at time $a$ or $L$ has at least one backward step
+$k+1\to k$ with $k\le j$. Indeed a walk using no such step must
+pass successively through $0,\ldots,j$ and can never return after
+leaving $j$. The probability of any such backward step is
+$O(R^{-(D_j-D_{j+1})})$. Consequently $g(j),h(j)=O(R^{D_{j+1}})$,
+and the contribution of $j$ is $O(R^{-D_j+(b+1)D_{j+1}})$.
+The support of $g$ is contained in the initial path. It remains to
+bound $h(x)$. A walk ending at $x$ at time $L>a$ either takes one
+of the preceding backward steps on the initial path, returns from $u$,
+or returns from $y$. The first event has probability $O(R^{-D_a})$.
+Each step from $u$ to $x$ has probability $O(R^{-D_a})$. To return
+from $y$ the walk must have previously entered via $x\to y$, with
+probability $O(R^{-1})$ per attempt, and then used $y\to x$, with
+probability $O(R^{-D_a-1+q})$ per attempt. Since $L$ is fixed, this
+final case has probability $O(R^{-D_a-2+q})=O(R^{-D_a})$. Hence
+$h(x)=O(1)$. The subproduct $\int h^b$ arises by removing the short
+arm, which is allowed because $a>0$. This proves failure.
+\end{proof}
+
+
+
+
+
+
+\section*{Acknowledgment}
+I asked for a search across areas for open problems with substantial prior work, for an early comparison with the strongest existing results and for independent review of new proofs. Astra, an AI assistant from OpenAI, selected the questions, developed the arguments and prepared the manuscript. A second instance of Astra checked the proofs and contributed the rooted component test, its propagation through the bridge tree, the restriction on lengths of joining paths, the entropy arguments for marked forests and trees with identified leaves, the random map criteria, the classification at theta terminals and the geometric averaging in the odd-path argument.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{bcns}
+N. Behague, G. Crudele, J.~A. Noel and L.~M. Simbaqueba,
+Sidorenko-type inequalities for pairs of trees,
+\emph{Random Structures Algorithms} \textbf{67} (2025), e70026.
+\href{https://doi.org/10.1002/rsa.70026}{doi:10.1002/rsa.70026}.
+
+\bibitem{core}
+L.~N. Coregliano, Left-cut-percolation and induced-Sidorenko bigraphs,
+\emph{SIAM J. Discrete Math.} \textbf{38} (2024), 1586--1629.
+\href{https://doi.org/10.1137/22M1526794}{doi:10.1137/22M1526794}.
+Numbering follows \href{https://arxiv.org/abs/2205.14703v2}{arXiv:2205.14703v2}.
+
+\bibitem{ggn}
+D. Garijo, A. Goodall and J. Nešetřil,
+Distinguishing graphs by their left and right homomorphism profiles,
+\emph{European J. Combin.} \textbf{32} (2011), 1025--1053.
+\href{https://doi.org/10.1016/j.ejc.2011.03.012}{doi:10.1016/j.ejc.2011.03.012}.
+
+\bibitem{grv}
+A. Goodall, G. Regts and L. Vena, Matroid invariants and counting graph homomorphisms,
+\emph{Linear Algebra Appl.} \textbf{494} (2016), 263--273.
+\href{https://doi.org/10.1016/j.laa.2016.01.022}{doi:10.1016/j.laa.2016.01.022}.
+
+\bibitem{hj}
+P. de la Harpe and F. Jaeger,
+Chromatic invariants for finite graphs: Theme and polynomial variations,
+\emph{Linear Algebra Appl.} \textbf{226--228} (1995), 687--722.
+\href{https://doi.org/10.1016/0024-3795(95)00248-P}{doi:10.1016/0024-3795(95)00248-P}.
+
+\bibitem{kr}
+S. Kopparty and B. Rossman, The homomorphism domination exponent,
+\emph{European J. Combin.} \textbf{32} (2011), 1097--1114.
+\href{https://doi.org/10.1016/j.ejc.2011.03.009}{doi:10.1016/j.ejc.2011.03.009}. Theorem numbers follow \href{https://arxiv.org/abs/1004.2485}{arXiv:1004.2485}.
+
+\bibitem{left}
+Z. Nie, \href{https://ghoulrabbit.github.io/left-weak-holder-folds/}{Left weak Hölder inequalities and color-preserving folds}, preprint, version 1.0, 31 December 2026.
+\end{thebibliography}
+\end{document}

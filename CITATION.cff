@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite the preprint using the preferred citation."
+title: "Cayley targets and induced-Sidorenko bigraphs"
+authors:
+  - family-names: Nie
+    given-names: Zirun
+    affiliation: "Qiuzhen College, Tsinghua University"
+version: "1.0"
+date-released: "2026-12-31"
+repository-code: "https://github.com/GhoulRabbit/cayley-targets-induced-sidorenko"
+url: "https://ghoulrabbit.github.io/cayley-targets-induced-sidorenko/"
+preferred-citation:
+  type: report
+  title: "Cayley targets and induced-Sidorenko bigraphs"
+  authors:
+    - family-names: Nie
+      given-names: Zirun
+  year: 2026
+  month: 12
+  version: "1.0"
+  url: "https://github.com/GhoulRabbit/cayley-targets-induced-sidorenko/tree/v1.0"
