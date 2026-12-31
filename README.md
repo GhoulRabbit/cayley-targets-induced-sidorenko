@@ -1,70 +1,72 @@
 # Cayley targets and induced-Sidorenko bigraphs
 
-Zirun Nie · Qiuzhen College, Tsinghua University · Version 1.0, 31 December 2026
+Zirun Nie · Qiuzhen College, Tsinghua University · Version 2.0, 31 December 2026
 
-[Paper](https://ghoulrabbit.github.io/cayley-targets-induced-sidorenko/paper.pdf) · [Repository PDF](paper.pdf) · [Source](paper.tex) · [Paper page](https://ghoulrabbit.github.io/cayley-targets-induced-sidorenko/) · [Version 1.0](https://github.com/GhoulRabbit/cayley-targets-induced-sidorenko/tree/v1.0)
+[Paper](https://ghoulrabbit.github.io/cayley-targets-induced-sidorenko/paper.pdf) · [Repository PDF](paper.pdf) · [Source](paper.tex) · [Paper page](https://ghoulrabbit.github.io/cayley-targets-induced-sidorenko/) · [Version 2.0](https://github.com/GhoulRabbit/cayley-targets-induced-sidorenko/tree/v2.0) · [Version 1.0](https://github.com/GhoulRabbit/cayley-targets-induced-sidorenko/tree/v1.0)
 
-Theorem 1.1 determines which source graphs are distinguished by homomorphism densities into two classes of finite Cayley targets. The second part answers the induced-Sidorenko question in [Coregliano, Section 7](https://arxiv.org/abs/2205.14703v2), classifies bigraphs through cycle rank two and gives a decision procedure at unbounded cycle rank.
+Cubelike targets distinguish cycle matroids. Vertex-transitive targets distinguish the edge count and cyclic blocks. The paper classifies all generalized theta bigraphs for induced domination, arbitrary subgraph domination and the corresponding comparisons at a terminal. It determines the walk moment inequality for all positive lengths of the same parity and all positive real exponents.
 
-## Distinguishing source graphs
+## Problem and results
 
-On cubelike graphs, two source graphs have identical homomorphism densities exactly when their cycle matroids are isomorphic. The same holds on all generously transitive targets. On Cayley targets on groups of nilpotency class at most two and exponent dividing four, the complete invariant is the edge count and the multiset of cyclic blocks up to isomorphism. The same holds on all vertex-transitive targets. In each case the distinct functions are linearly independent.
+Which source graphs are distinguished by homomorphism densities into vertex-transitive targets or cubelike graphs? What extremal condition characterizes Coregliano’s induced-Sidorenko property? Which bigraphs of cycle rank two have this property, and how can one decide it for forests with arbitrarily many attached cycles? Which generalized theta graphs are induced-Sidorenko? For positive lengths k and L of the same parity and a real exponent b &gt; 0, when does weighting the b-th moment of the L-step walk density by the k-step density never decrease it? What criterion on random maps governs domination for cycles joined by paths?
 
-[Goodall, Regts and Vena](https://arxiv.org/abs/1512.01507) characterized fixed targets whose normalized counts are invariant under cycle matroid isomorphism. We vary the target and recover the source data. The first coordinate of each group element detects even-degree edge sets. The second records interlacing pairs and recovers the order of edges around every cycle.
+Theorem 1.1 classifies source functions on cubelike, generously transitive, class-two Cayley and vertex-transitive targets. The distinct functions in each classification are linearly independent.
 
-## The induced-Sidorenko property
+Theorem 3.1 answers the induced-Sidorenko part of Coregliano’s Section 7 question by one specified averaging operation on the doubled adjacency matrix of any finite regular bigraph with equal part sizes.
 
-A bigraph is induced-Sidorenko if its homomorphism density into any nonnegative kernel with both marginals one dominates that of every induced subgraph. In Theorem 3.1 this is equivalent to a single step averaging test on all finite regular bipartite targets with equally large parts. Double each vertex into two copies. Keep first copies as singletons and separately average all second copies on each side. The density must never increase.
+Theorems 1.2, 5.1 and 8.1 give rooted isomorphism constraints on bridgeless components and an equal-size condition at every threshold of the connecting path lengths.
 
-Theorem 7.1 classifies all connected bigraphs of cycle rank at most two. Trees and unicyclic graphs pass. After removal of pendant trees the rank-two cases are as follows.
+Theorem 7.1 classifies all sources of cycle rank at most two. Three parallel odd paths pass precisely when the two largest lengths agree. Two cycles joined by a path of length at least two pass precisely when the path length is even and the cycles have the same length.
 
-- For three internally disjoint paths between two terminals, all even lengths pass. Odd lengths pass exactly when the two longest agree.
-- Two cycles meeting in one vertex or joined by a single edge pass. For a joining path of length at least two, the cycles must have equal length and the joining path must be even. These conditions suffice.
+Theorems 10.3 and 11.1 give a polynomial-size linear program for comparing any specified pair of forests carrying copies of a common rooted graph at marked vertices on one side. This includes cycles of any common even length and trees with level-dependent branching and all leaves identified. Testing all inherited marked subforests decides induced domination.
 
-Theorems 1.2, 5.1 and 8.1 impose restrictions on rooted bridgeless components, their attachment vertices and the lengths of the joining paths at every threshold.
+Theorem 6.3 classifies all generalized theta bigraphs. All even lengths pass. For odd lengths either all agree, or exactly one is shorter, of length k, and all b other paths have length L. In this latter case one needs k = 1 or b ≤ L − k + 2. For domination of arbitrary subgraphs the bound applies even at k = 1, since deleting the direct edge while retaining both endpoints is allowed.
 
-## Theta graphs and a sharp moment inequality
+Theorems 12.1 and 12.2 classify ∫ P_k P_L^b ≥ ∫ P_L^b over all nonnegative kernels with unit marginals. Here k and L are positive and have the same parity, and b &gt; 0 is real. If k &lt; L the bound is b ≤ L − k + 2 for odd lengths, with no restriction for even lengths. Within these ranges for b ≠ 1 the right side may be raised to the optimal power b/(b − 1), applied to the positive integral. For odd k &lt; L and b &gt; L − k + 2 even a positive power of that integral fails as a universal lower bound. Equal lengths always pass. If k &gt; L, odd lengths require b = 1 and even lengths require a positive integer b. All failures give unbounded reverse ratios.
 
-Theorem 16.1 classifies all theta graphs for which rooting at either common terminal gives pointwise domination of every induced subgraph retaining the root. For two paths all lengths of one parity work. For three paths the two largest lengths must agree. For at least four paths one needs equal lengths or a direct edge and all other lengths equal.
+Theorem 14.2 and Corollary 14.4 give a criterion by random maps from a connecting tree to each of its connected subtrees. Under the rooted hypotheses it characterizes induced domination for copies joined by even paths of arbitrary lengths. Theorem 15.1 recovers isomorphism of marked subtrees at every distance threshold.
 
-For the integrated comparison, write $P_j$ for the density of an alternating walk of length $j$ under a normalized kernel $P$. Theorems 12.1 and 12.3 show that for positive integers $b$,
-
-$
-\int P P_3^b\ge\int P_3^b
-\quad\text{for every normalized }P
-\quad\Longleftrightarrow\quad b\le4.
-$
-
-For $b\ge5$ the reverse ratio is unbounded. For odd $1\le k<L$ the paper also gives positive and negative ranges for the comparison between $\int P_kP_L^b$ and $\int P_L^b$. When $k>1$ this comparison decides the induced-Sidorenko property for one short path and $b$ paths of the larger length. A full classification of those unrooted graphs remains open.
-
-## The decision procedure
-
-At each left vertex of any bigraph forest attach any number of copies of a fixed even cycle. Theorem 10.3 gives a polynomial-size linear program to compare any two such bigraphs for all normalized kernels. Corollary 10.4 decides the induced-Sidorenko property by testing the inherited marked subforests, potentially exponentially many. Theorem 11.1 allows more general attachments made by identifying the leaves of a tree with fixed branching numbers at each level.
-
-The proof extends the entropy method of [Kopparty and Rossman](https://arxiv.org/abs/1004.2485) and [Behague, Crudele, Noel and Simbaqueba](https://arxiv.org/abs/2305.16542) to marked forests with prescribed kernel marginals. It derives sharp restrictions on the weights supplied by the attached graphs and realizes every permitted increase of those weights.
-
-## Random maps and path lengths
-
-Theorem 14.2 and Corollary 14.4 give a criterion for copies of one rooted bridgeless bigraph joined at their roots by paths of even lengths. Suppose the attached graph is induced-Sidorenko and pointwise monotone at its root. One maps the connecting tree at random to each of its subtrees, with prescribed expected preimage sizes and traversal bounds. The test is independent of the common length when all joining paths have equal length. At each distance threshold the surviving components must be isomorphic with their path lengths preserved.
-
-Compile `paper.tex` with XeLaTeX, Times New Roman and XITS Math. Run XeLaTeX until the references stabilize.
+Theorem 16.1 and Corollary 16.2 classify domination at a fixed terminal, both for induced subgraphs and for arbitrary subgraphs retaining the root.
 
 ## 凯莱靶图与诱导 Sidorenko 二部图
 
-立方型凯莱靶图上的同态密度恰好区分源图的循环拟阵。允许幂零类至多二、指数整除四的群后，同态密度恰好区分边数和含圈的二连通块多重集，其区分能力已经达到全部顶点传递靶图。诱导 Sidorenko 性质有一个只用有限正则二部靶图的等价极值判据。本文完整分类圈秩至多二的二部图，对任意森林在同一侧各顶点挂任意多个等长偶圈的图也给出判定算法。每对指定图的比较只需多项式规模的线性规划。 每组连接长度的判据还可用随机映射的预期顶点原像数与路径通行次数表示。对所有广义 theta 图，本文分类了固定共同端点后的逐点诱导性。三步转移密度的 b 次矩用原核加权后对所有靶都不减，当且仅当正整数 b 至多为 4。
+立方型凯莱靶图上的同态密度恰好区分源图的循环拟阵。允许幂零类至多二、指数整除四的群后，同态密度恰好区分边数和含圈的二连通块多重集，其区分能力已经达到全部顶点传递靶图。诱导 Sidorenko 性质有一个只用有限正则二部靶图的等价极值判据。本文完整分类圈秩至多二的二部图，对任意森林在同一侧各顶点挂任意多个等长偶圈的图也给出判定算法。每对指定图的比较只需多项式规模的线性规划。本版完整分类了广义 theta 二部图在全图和固定端点下的诱导子图与任意子图支配，并判定所有同奇偶正整数步长 k、L 以及实数 b&gt;0 的转移密度矩比较。奇数 k&lt;L 时精确上界为 b≤L−k+2。k=1 的直边只要保留两端就会保留，故该上界在此时约束删边比较，诱导比较对任意条等长的其余路径均成立。
+
+## Problem sources and related work
+
+- [Coregliano, Left-cut-percolation and induced-Sidorenko bigraphs, Sections 2.3 and 7](https://arxiv.org/abs/2205.14703v2)
+- [Goodall, Regts and Vena, Matroid invariants and counting graph homomorphisms, Theorem 1.2](https://arxiv.org/abs/1512.01507)
+- [Kopparty and Rossman, The homomorphism domination exponent, Theorems 3.1 and 3.3](https://arxiv.org/abs/1004.2485)
+- [Behague, Crudele, Noel and Simbaqueba, Sidorenko-type inequalities for pairs of trees](https://arxiv.org/abs/2305.16542)
+- [FitzGerald and Horn, On fractional Hadamard powers of positive definite matrices](https://doi.org/10.1016/0022-247X%2877%2990167-6)
+
+## Verification
+
+Version 2.0 proves the complete theta classifications and all same-parity walk moment comparisons. The decision procedure for marked forests uses a polynomial-size linear program per specified pair, with potentially exponentially many induced comparisons. No formal verification is included.
+
+## Search terms
+
+- Cayley vertex transitive targets homomorphism densities distinguish source graphs cyclic blocks
+- cubelike targets homomorphism profiles cycle matroid generously transitive
+- induced Sidorenko bigraphs extremal interpretation Coregliano bicyclic theta graphs
+- marked forests domination normalized kernel linear program equal cycles
+- 凯莱图 顶点传递 同态密度 循环拟阵 诱导 Sidorenko 二部图 圈秩
+- three step walk kernel moment domination exponent four generalized theta graphs random maps marked forests
+- theta graphs domination odd walk lengths moment inequality real powers same parity
+- 广义 theta 图 诱导 Sidorenko 分类 奇数路径 转移密度 矩
 
 ## Citation
 
-Zirun Nie. Cayley targets and induced-Sidorenko bigraphs. Preprint, version 1.0, 31 December 2026. https://github.com/GhoulRabbit/cayley-targets-induced-sidorenko/tree/v1.0
+Zirun Nie. Cayley targets and induced-Sidorenko bigraphs. Preprint, version 2.0, 31 December 2026. https://github.com/GhoulRabbit/cayley-targets-induced-sidorenko/tree/v2.0
 
 [Citation file](CITATION.cff) · [File checksums](SHA256SUMS)
 
 ```bibtex
-@unpublished{Nie2026CayleyInducedSidorenko,
+@misc{Nie2026CayleyTargetsInducedSidorenko,
   author = {Nie, Zirun},
   title = {{Cayley targets and induced-Sidorenko bigraphs}},
   year = {2026},
-  note = {Preprint, version 1.0, 31 December 2026},
-  url = {https://github.com/GhoulRabbit/cayley-targets-induced-sidorenko/tree/v1.0}
+  note = {Preprint, version 2.0},
+  url = {https://github.com/GhoulRabbit/cayley-targets-induced-sidorenko/tree/v2.0}
 }
 ```

@@ -41,12 +41,12 @@
 \vspace{4pt}
 {\bfseries\fontsize{14bp}{18bp}\selectfont Zirun Nie}\\
 Qiuzhen College, Tsinghua University\\[5pt]
-Version 1.0, 31 December 2026
+Version 2.0, 31 December 2026
 \end{center}
 \textbf{Abstract.}
 We prove that homomorphism densities into cubelike graphs distinguish exactly the cycle matroids of the source graphs. Allowing Cayley targets on two-step nilpotent $2$-groups of exponent at most four distinguishes the edge count and the multiset of cyclic blocks up to isomorphism. This gives the full distinguishing power of vertex-transitive targets. In both cases the distinct functions are linearly independent.
 
-We also answer Coregliano's extremal question for induced-Sidorenko bigraphs by a single step averaging test on finite regular targets. If a path of at least two bridges joins two nontrivial bridgeless components, with all internal vertices of degree two, the path must have even length and the two components must be isomorphic with their attachment vertices marked. We classify all bigraphs of cycle rank at most two and give a decision procedure for arbitrary bigraph forests with any number of equal-length cycles attached at vertices on one side. A polynomial-size linear program decides domination for each pair in this family. For copies joined by paths we give an equivalent criterion by random maps under a rooted monotonicity hypothesis. We classify monotonicity at a terminal of every theta graph. For the three-step walk density, weighting its $b$th power by the original kernel increases the integral weakly for all targets exactly when $b\in\{1,2,3,4\}$ among positive integers.
+We also answer Coregliano's extremal question for induced-Sidorenko bigraphs by a single step averaging test on finite regular targets. If a path of at least two bridges joins two nontrivial bridgeless components, with all internal vertices of degree two, the path must have even length and the two components must be isomorphic with their attachment vertices marked. We classify all bigraphs of cycle rank at most two and give a decision procedure for arbitrary bigraph forests with any number of equal-length cycles attached at vertices on one side. A polynomial-size linear program decides domination for each pair in this family. For copies joined by paths we give an equivalent criterion by random maps under a rooted monotonicity hypothesis. We classify every generalized theta bigraph for induced domination, arbitrary subgraph domination and pointwise induced domination at either terminal. We determine all real exponents $b>0$ for which weighting one walk moment by another walk density increases the integral weakly for every normalized kernel. For odd $k<L$, weighting the $b$th power of the $L$-step walk density by the $k$-step density has this property exactly when $0<b\le L-k+2$. For $b\ne1$ in this range the weighted integral dominates the unweighted one raised to the optimal power $b/(b-1)$.
 
 \section{Homomorphism densities and two classes of targets}
 
@@ -97,14 +97,15 @@ The forest left after removing the attached cycles always has density one. The c
 
 For copies of a bridgeless bigraph joined at their roots by paths of even lengths, the criterion in Theorem~\ref{thm:walkmaps} has a direct combinatorial form. One maps the connecting tree at random to each of its subtrees, controlling the expected number of preimages at each vertex and the expected number of traversals of each path segment. Corollary~\ref{cor:joinapplication} states the precise hypotheses. In particular, changing a common even joining length to any other common even length leaves the criterion unchanged. When lengths differ, retaining just the paths below any fixed length gives components that must be mutually isomorphic with all lengths preserved.
 
-Two further results concern the distinction between rooted and unrooted comparisons. Theorem~\ref{thm:terminal} determines for every theta graph when its rooted density at either terminal dominates every induced subgraph retaining that terminal, pointwise in the root state. For the integrated comparison, Theorems~\ref{thm:posodd} and~\ref{thm:many} give, in particular, a sharp moment inequality. Writing $P_3=PP^\top P$ for the kernel of the three-step walk, for positive integers $b$ we have
-\[
- \int P(x,y)P_3(x,y)^b\,d\mu(x)d\nu(y)
- \ \ge\ \int P_3(x,y)^b\,d\mu(x)d\nu(y)
- \quad\text{for every normalized }P
-\]
-exactly when $b\le4$. Both a reflected walk and a conditional entropy bound on one of its edges enter the proof. The same comparison with other odd walk lengths yields new cases of induced domination and explicit obstructions. The classification for unrooted theta graphs with a unique shorter odd path remains incomplete.
+Theorems~\ref{thm:thetafull} and~\ref{thm:terminal} give the global and rooted classifications for every theta bigraph. The key global case has one short odd path of length $k$ and $b$ paths of odd length $L>k$. For instance, one path of length three and four of length five satisfy induced domination. Adding a fifth long path allows deletion of the short path's interior to increase the density by an unbounded factor.
 
+Indeed, if $P_j$ is the $j$-step alternating walk density, Theorem~\ref{thm:posodd} gives, for every real $b>0$,
+\[
+ \int P_kP_L^b\ge\int P_L^b
+ \quad\text{for every normalized }P
+ \quad\Longleftrightarrow\quad b\le L-k+2.
+\]
+Averaging a single step turns the odd lengths into even lengths on one side. The other side supplies a second square in the spectral argument. For sharpness we take a walk on levels carrying many independent bits, with smaller success probabilities at the two extremes. When $k=1$ this threshold still governs deletion of the short edge. The induced comparison holds for every $b$ in that case, since keeping both terminals retains the edge. Reversing the order of the lengths changes the answer. For $k>L$ only $b=1$ works for odd lengths, and exactly the positive integers work for even lengths (Theorem~\ref{thm:reverse}).
 
 \section{Recovery of cycles and blocks}\label{sec:cayley}
 
@@ -385,6 +386,19 @@ On unequal halves expand each factor as a nonnegative constant plus $c_jK_{\delt
 \end{proof}
 
 
+\begin{theorem}\label{thm:thetafull}
+A generalized theta bigraph is induced-Sidorenko precisely in the following cases.
+\begin{enumerate}
+\item All lengths are even.
+\item All lengths agree.
+\item The lengths are odd, with a unique shorter path of length $k<L$ and $b$ paths of length $L$, where either $k=1$ or $b\le L-k+2$.
+\end{enumerate}
+For domination of \emph{all} subgraphs, replace the condition in the third case by $b\le L-k+2$ even when $k=1$.
+\end{theorem}
+\begin{proof}
+Proposition~\ref{even} and Theorem~\ref{odd} settle the first two cases and exclude two or more shorter odd paths. Leaf integration works for arbitrary subgraphs as well. In the remaining case the subproducts retaining $P_k$ are dominated by the full product, since under the probability law of density $P_k$ the mean of $P_L$ is the even cycle density $t(C_{k+L},P)\ge1$. Of the products omitting $P_k$, the largest integral is $\int P_L^b$. Theorem~\ref{thm:posodd} gives exactly the stated threshold for this comparison. Omitting the shorter path while retaining both terminals is allowed for arbitrary subgraphs and is allowed for induced subgraphs precisely when $k>1$.
+\end{proof}
+
 \section{Classification through cycle rank two}\label{sec:classification}
 
 For a connected graph put $\beta=|E|-|V|+1$. Deleting pendant trees does not affect the induced-Sidorenko property, since integrating any leaf contributes one and every induced subgraph of the remaining graph is still induced in the original. For a disconnected source the property is equivalent to the property in every component. One direction follows by multiplication, and for the converse we test an induced subgraph in one component while keeping the others intact, first with positive kernels and then by continuity.
@@ -400,11 +414,7 @@ If $\beta\le1$ it is induced-Sidorenko. For $\beta=2$, remove all pendant trees.
 \begin{proof}
 For trees and cycles this follows by leaf deletion and positivity of even cycle moments. After deleting trees at rank two the sum of degrees minus two per vertex is two. There is one vertex of degree four or two of degree three, all others having degree two. Tracing the intervening paths gives exactly the stated possibilities.
 
-For three paths apply Proposition~\ref{even} and Theorem~\ref{odd}, leaving lengths $k,L,L$ with $k<L$ odd. For any normalized kernel, under the probability measure with density $P_k$ the nonnegative variable $P_L$ has mean
-\[
- \int P_kP_L=t(C_{k+L},P)\ge t(C_{2L},P)\ge1.
-\]
-Indeed the even cycle densities are the sums of the corresponding powers of the singular values of $P$, which belong to $[0,1]$ and include one. Jensen's inequality gives $\int P_kP_L^2\ge t(C_{k+L},P)^2$, dominating every possible induced density.
+For three paths apply Theorem~\ref{thm:thetafull}, observing that $b=2$ always satisfies the bound in the third case.
 
 For two cycles, use the rooted cycle density
 \[
@@ -823,195 +833,278 @@ Finally use variables $W^p_{j,i}=0$ and for $h=j,\ldots,1$ impose
 Their minimum values compute the walk maxima, allowing a stop at each step. Requiring $z_i\ge\sum_p W^p_{0,i}$ gives the claimed polynomial-size program. Monotonicity gives the induced comparison as in Corollary~\ref{cor:decor}.
 \end{proof}
 
+\section{A sharp comparison of walk moments}\label{sec:odd}
 
-\section{One short odd path and several equal long paths}\label{sec:odd}
-
-The remaining case in Section~\ref{sec:theta} has just one shorter odd path. For odd $1\le k<L$ put
-\[
- F=\Theta(k,\underbrace{L,\ldots,L}_{b}),\qquad
- G=\Theta(\underbrace{L,\ldots,L}_{b}).
-\]
-For $b=1$ interpret $G$ as a single path. In this section we study the comparison
-\begin{equation}\label{eq:single}
- \int P_k P_L^b \ \ge\ \int P_L^b
-\end{equation}
-for all normalized kernels. When $k>1$, this is equivalent to the induced-Sidorenko property of $F$. Indeed, under the probability law with density $P_k$ the mean of $P_L$ is the density of an even cycle, hence at least one. All comparisons retaining the short path follow by moment monotonicity, and the largest comparison without it is with $G$. For $k=1$, removing the single edge while retaining the two terminals is an additional comparison beyond induced subgraphs.
+For a normalized kernel $P$, let $P_j$ denote the density of an alternating $j$-step walk starting on the left. We first consider the effect of weighting a moment by a shorter walk. When $k=1$ the weight represents a direct edge. Deleting this edge while keeping both terminals is a subgraph comparison outside the induced test.
 
 \begin{theorem}\label{thm:posodd}
-Inequality \eqref{eq:single} holds for $b=1,2$. It also holds in either of the following ranges.
-\begin{enumerate}
-\item $b=3$ and $7k\le3L+4$.
-\item $k$ divides $L$, and either $b\le4$ or $b=5$ and $L/k\ge13$.
-\end{enumerate}
-More generally, put $m=(L-k)/2$ and $c=(k+bL+b-1)/2$. For $b\ge3$ a sufficient condition is
-\begin{equation}\label{eq:geo}
- \left(1-\frac{b}{c}\right)^m\le\frac2b .
+Let $1\le k<L$ have the same parity. Put $d=L-k+2$ for odd lengths and $d=\infty$ for even lengths. For every real $0<b\le d$,
+\begin{equation}\label{eq:single}
+ \int P_k P_L^b \ \ge\ \int P_L^b .
 \end{equation}
-For $k=1,L=3$, the bound $b\le4$ is exact.
+For $0<b\le d$ with $b\ne1$ we have the sharp power comparison
+\begin{equation}\label{eq:bestpower}
+ \int P_k P_L^b \ \ge\ \left(\int P_L^b\right)^{b/(b-1)} .
+\end{equation}
+For every integer $2\le n\le d$ we have the replacement inequality
+\begin{equation}\label{eq:replacement}
+ \int P_k P_L^{n-1}\ \ge\ \int P_L^n .
+\end{equation}
+For odd lengths both upper endpoints are sharp. Beyond either endpoint the ratio of the right side to the left side is unbounded.
 \end{theorem}
 
-We use two lower bounds on the same density. The first lengthens the short path by reflecting part of a walk. The second retains a single edge of the walk together with information about the initial state. That information matters when short transitions carry more of the initial state than the final endpoint does.
+For example, when $k=3$, $L=5$ and $n=4$, integrating the last step of $P_3$ by Jensen gives
+\[
+ \int P_3 P_5^3\ge\int P_2 P_6^3.
+\]
+The four lengths on the right are even and add to twenty, just as four copies of five do. The even lengths give a square in the singular vector expansion. Applying the estimate on both sides of the bigraph supplies the two squares needed to control the product for four odd lengths. Direct majorization among odd lengths would present a sign problem. For related comparisons of even theta graphs and examples of this obstruction for odd lengths on general targets see \cite{mds}.
 
-\begin{lemma}\label{lem:type}
-Suppose a bigraph $J$ with at least one edge has $v$ vertices on each side and $e$ edges. Assume $t(J,W)\ge t(K_2,W)^e$ on all finite biregular bigraph targets. Let $P$ be a strictly positive normalized kernel on finite probability spaces with positive masses. Take jointly distributed finite random variables $(X,U,V)$, with $U,V$ taking values on the two sides, of reference laws $\mu,\nu$. Define
+\begin{proof}[Proof of the lower bounds]
+We may use finite spaces with positive point masses, by the approximation in Theorem~\ref{step}. Real powers also pass to the limit by uniform boundedness and continuity on the bounded range.
+
+First prove \eqref{eq:replacement}. For even lengths $P_k-P_L$ is positive semidefinite by the spectral theorem, as $PP^\top$ has spectrum in $[0,1]$. The pointwise power $P_L^{n-1}$ is positive semidefinite by the Schur product theorem. Their inner product is therefore nonnegative.
+
+Now suppose both lengths are odd. Write $P_0$ for the identity transition density, so integrating against $P_0(x,z)$ fixes $z=x$. The last step of $P_k$ and Jensen's inequality give
 \begin{align*}
- a&=\E_X D(\mathcal L(U\mid X)\Vert\mu),\qquad
- a'=\E_X D(\mathcal L(V\mid X)\Vert\nu),\\
- d&=\E_X D(\mathcal L(U,V\mid X)\Vert P\,(\mu\otimes\nu)).
+ \int P_k P_L^{n-1}
+ &=\int P_{k-1}(x,z)P(z,y)P_L(x,y)^{n-1}
+                  \,d\mu(x)d\mu(z)d\nu(y)\\
+ &\ge \int P_{k-1}(x,z)P_{L+1}(x,z)^{n-1}\,d\mu(x)d\mu(z).
 \end{align*}
+The analogous inequality holds on the other side by starting with $P^\top$.
+
+Take a singular value decomposition with positive singular values $\sigma_a$ and orthonormal systems $u_a,v_a$ on the two probability spaces. The operator is an $L^2$ contraction, so $0<\sigma_a\le1$. For a tuple $\mathbf a=(a_1,\ldots,a_n)$ put
+\[
+ U_{\mathbf a}=\int\prod_{j=1}^n u_{a_j}\,d\mu,\qquad
+ V_{\mathbf a}=\int\prod_{j=1}^n v_{a_j}\,d\nu,\qquad
+ w_{\mathbf a}=\prod_{j=1}^n\sigma_{a_j}^L .
+\]
+The odd-length expansion gives $\int P_L^n=\sum_{\mathbf a}w_{\mathbf a}U_{\mathbf a}V_{\mathbf a}$.
+For the two even lengths on the right of the Jensen bound we obtain
+\[
+ \sum_{\mathbf a}
+  \sigma_{a_1}^{k-1}\left(\prod_{j=2}^n\sigma_{a_j}^{L+1}\right)
+  U_{\mathbf a}^2 .
+\]
+For $k=1$ this is a lower bound since completing the left singular vectors to an orthonormal basis in the identity kernel adds only squares.
+
+The square is invariant under permuting the indices. Averaging its coefficient over the distinguished position and applying the arithmetic-geometric mean inequality gives
+\[
+ \left(\prod_j\sigma_{a_j}^{L+1}\right)
+ \frac1n\sum_{i=1}^n\sigma_{a_i}^{-d}
+ \ \ge\ \prod_j\sigma_{a_j}^{L+1-d/n}
+ \ \ge\ w_{\mathbf a}.
+\]
+The last inequality uses $n\le d$. Hence the left side of \eqref{eq:replacement} bounds both $\sum w_{\mathbf a}U_{\mathbf a}^2$ and $\sum w_{\mathbf a}V_{\mathbf a}^2$. Their arithmetic mean bounds $\int P_L^n$.
+
+For $1<b\le d$ put $n=\lceil b\rceil$. By moment monotonicity under the probability law of density $P_k$ and then \eqref{eq:replacement},
+\[
+ \int P_kP_L^b\ge
+ \left(\int P_kP_L^{n-1}\right)^{b/(n-1)}
+ \ge\left(\int P_L^n\right)^{b/(n-1)}.
+\]
+Log-convexity of moments between $1$ and $n$, with $\int P_L=1$, gives
+$\int P_L^b\le(\int P_L^n)^{(b-1)/(n-1)}$. This proves \eqref{eq:bestpower} and hence \eqref{eq:single}. The power is optimal. On $c\ge2$ equally likely states take $P(x,y)=c\ind_{\{x=y\}}$. Every $P_j$ is the same kernel and the two sides of \eqref{eq:bestpower} are both $c^b$.
+
+For $0<b\le1$ fix $x$, write $f=P_k(x,\cdot)$, and let $R$ be the operator of the next $(L-k)/2$ steps acting on functions from the new terminal space to the old one. Thus $P_L(x,\cdot)=RR^*f$. Concavity and then convexity give
+\[
+ \int f(RR^*f)^b\ge\int f R((R^*f)^b)=\int (R^*f)^{b+1}\ge\int (RR^*f)^{b+1}\ge1 .
+\]
+These estimates use only nonnegative powers and include kernels with zeros. Since $\int P_L^b\le1$, this proves \eqref{eq:single}. For $0<b<1$, log-convexity at order one gives
+\[
+ 1\le\left(\int P_L^b\right)^b
+       \left(\int P_L^{b+1}\right)^{1-b}.
+\]
+Together with the row estimate integrated over $x$, this yields \eqref{eq:bestpower}. Its negative exponent applies only to a strictly positive scalar integral, since $\int P_L=1$. The same equal-block examples give equality. Thus the exponent is the smallest possible for $b<1$ and the largest possible for $b>1$.
+\end{proof}
+
+\begin{proof}[Sharpness in Theorem~\ref{thm:posodd}]
+Let $k<L$ be odd and fix a real $b>L-k+2$.
+The construction uses a chain of $L+1$ levels. Each level carries a string of independent bits. Consecutive bits along the chain are weakly correlated. We choose the frequencies so that the two extreme levels have a larger moment than any pair linked by a short walk. Taking long strings then amplifies a strict comparison between moments close to one.
+
+Choose $t$ close enough to the lower endpoint that $(b-2)t-bL<0$, with
+\[
+ L+\frac{L-k}{b-2}<t<k+b-1.
+\]
+This interval is nonempty exactly when $b>L-k+2$. Put $d_0=d_L=t$ and $d_i=t-2$ for $0<i<L$. At level $i$ take the Bernoulli law $\mu_i$ of mean $p_i=R^{-d_i}$ for large $R$, and set
+\[
+ h_i(z)=\frac{z-p_i}{\sqrt{p_i(1-p_i)}},\qquad \lambda=(2R)^{-1}.
+\]
+Between successive levels use the kernel $1+\lambda h_i h_{i+1}$ in the respective coordinates. It has unit marginals and is positive for large $R$, since the absolute value of a negative product of the two standardized functions is at most $(1+o(1))R$. For any walk of length $a$ using only successive levels, from $i$ to $j$, the product kernel after integration is
+\[
+ K_a^{ij}(z,w)=1+\lambda^a h_i(z)h_j(w).
+\]
+Indeed the intermediate variables have mean zero and second moment one after standardization.
+
+
+For $z\ge-1$ let $B_b(z)=(1+z)^b-1-bz$. Convexity, Taylor's formula near zero and the growth at infinity give
+\[
+ 0\le B_b(z)\le C_b(z^2+|z|^b),\qquad B_b(z)\sim z^b\quad(z\to+\infty).
+\]
+At the extreme pair $0,L$ put $M=\int (K_L^{0L})^b$. The linear term has mean zero. When both bits equal one, an event of probability $R^{-2t}$, the product $\lambda^L h_0 h_L$ is of order $R^{t-L}\to\infty$. Thus
+\[
+ M\ge 1+\Omega(R^\gamma),\qquad \gamma=(b-2)t-bL .
+\]
+
+For any pair $i,j$ of opposite parity with $|i-j|\le k$, put $a=(d_i+d_j)/2\le t-1$, $s=\lambda^k h_i h_j$ and $z=\lambda^L h_i h_j$. Write
+\[
+ M_{ij}=\int K_k^{ij}(K_L^{ij})^b=1+b\E(sz)+\E[(1+s)B_b(z)] .
+\]
+For fixed real $r\ge2$ we have $\E|h_i h_j|^r=O(R^{(r-2)a})$. Thus the powers of $R$ bounding the last two terms are $-k-L$ for $\E(sz)$, $(r-2)a-rL$ for $\E|z|^r$ and $(r-1)a-rL-k$ for $\E |s||z|^r$, with $r=2,b$.
+The exponent with the short factor and $r=2$ lies between those with $r=1$ and $r=b$. Consequently
+\[
+ M_{ij}=1+O(R^\eta),\qquad
+ \eta=\max\{-L-k,(b-2)(t-1)-bL,(b-1)(t-1)-bL-k\}.
+\]
+The lower and upper bounds on $t$ give $\eta<\gamma$. Fix $R$ sufficiently large that $M>\max(1,\max_{ij}M_{ij})$.
+
+Take uniform level weights and the law $\mu_i^{\otimes N}$ within level $i$. Use the simple walk on the levels, assigning probability $1/2$ to each neighbor and the remaining probability at either endpoint to staying there. On each move use the $N$-fold tensor power of the single-bit transition and on each stay resample from the law at that level. The resulting chain is reversible. Let $P$ be its transition density against its stationary law and use copies of this space on both sides.
+
+The monotone walk from $0$ to $L$ gives $\int P_L^b\ge c M^N$ for a constant $c>0$ independent of $N$. Only pairs at distance at most $k$ occur in $\int P_kP_L^b$. For a pair of equal parity, every odd walk must use a stay, so its within-level density is one. For a pair of opposite parity the only possible within-level densities on a walk of length $r=k,L$ are one and $(K_r^{ij})^{\otimes N}$.
+Since $K_k^{ij}$ and $(K_L^{ij})^b$ are increasing functions of $h_i h_j$, their covariance is nonnegative. Thus $\int (K_L^{ij})^b\le M_{ij}$. Applying convexity of the $b$th power to the mixture over long walks, and using the tensor product for each pair of walks, gives
+\[
+ \int P_kP_L^b\le C \max(1,\max_{ij}M_{ij})^N .
+\]
+Here the factors converting level transition probabilities to densities are bounded by $L+1$. The ratio in \eqref{eq:single}, with the larger integral in the numerator, tends to infinity as $N\to\infty$.
+
+In fact no positive power of $\int P_L^b$ gives a universal lower bound here. Since $\eta<\gamma<0$, the ratio of $\log\max(1,\max_{ij}M_{ij})$ to $\log M$ tends to zero as $R\to\infty$. Given a positive power, first choose $R$ to make the ratio smaller than that power and then let $N\to\infty$.
+
+For integer $b$ the same examples give the sharpness of \eqref{eq:replacement}, since $\int P_k P_L^{b-1}\le(\int P_k P_L^b)^{(b-1)/b}$ and $\int P_L^b\ge1$.
+\end{proof}
+
+\subsection{Longer weighting paths}\label{sec:reverse}
+
+We complete the comparison of walk moments by taking the weighting
+path to have at least the length of the path inside the power. For
+even lengths the Schur product theorem yields every positive integer
+exponent. We show that the restriction to integers is sharp by
+realizing the first negative binomial coefficient in a walk kernel. The corresponding obstruction for entrywise powers of positive semidefinite matrices is classical \cite{fh}. Here the two matrices in the comparison must come from a single normalized walk. Rare Bernoulli coordinates let the shorter walk retain the obstruction while the longer walk loses it.
+
+\begin{theorem}\label{thm:reverse}
+Let $k\ge L\ge1$ have the same parity and let $b>0$ be real. Then
+\begin{equation}\label{eq:reversemoment}
+ \int P_k P_L^b\ge\int P_L^b
+\end{equation}
+holds for all normalized kernels exactly in the following cases.
+\begin{enumerate}
+\item $k=L$.
+\item $k>L$ are odd and $b=1$.
+\item $k>L$ are even and $b$ is a positive integer.
+\end{enumerate}
+In every case of failure the ratio of the right side to the left side
+is unbounded.
+\end{theorem}
+
+\begin{proof}
+\emph{The positive cases.}
+As in Theorem~\ref{thm:posodd}, we may use finite probability spaces.
+For equal lengths use nonnegative covariance of $P_L$ and $P_L^b$, together with $\int P_L=1$.
+
+For $k>L$ even and $b$ a positive integer, $P_k-1$ and the pointwise
+power $P_L^b$ are positive semidefinite. The same Schur product argument
+gives \eqref{eq:reversemoment}. For odd $k>L$ and $b=1$ the left side is
+the sum of the $(k+L)$th powers of the singular values of $P$, including
+the constant singular value $1$.
+
+\emph{Odd lengths with $k>L$ and integer $b\ge2$.}
+Apply the construction in the proof of Theorem~\ref{odd} to the
+list of $b$ copies of $L$ followed by a single $k$. The calculation
+also covers $L=1$, since repeated paths of length one simply give
+repeated factors of $P$ in the product. Indeed the two exponents
+governing the choice of $N$ are $2L<k+L$. The product of the $b$
+shorter factors has divergent integral on unequal halves, and
+multiplication by $P_k$ changes this integral by a factor tending
+to $1-\rho^k<1$. The equal-half terms stay bounded. This gives a
+strict reverse inequality for some finite kernel.
+
+\emph{Nonintegral powers for $k>L$ of either parity.}
+Fix a nonintegral $b>0$ and let $q=\lfloor b\rfloor+2$, so
+$\binom bq<0$. On the uniform space of $q+1$ indices choose distinct
+positive numbers $r_i$. Take a unit vector $w$ in the probability
+$L^2$ space orthogonal to $1,r,\ldots,r^{q-1}$. The Vandermonde
+determinant gives $\langle w,r^q\rangle\ne0$. For small $\epsilon>0$
+put $a_i=\epsilon r_i\in(0,1)$. For sufficiently small $\rho>0$ the
+kernel $Q(i,j)=1+\rho w_iw_j$ is positive and normalized. Its
+$h$-step density is $Q_h(i,j)=1+\rho^h w_iw_j$.
+
+Each index now carries $N$ independent Bernoulli bits with common mean
+$p=R^{-L}$. Let $\xi(z)=(z-p)/\sqrt{p(1-p)}$ and put
+$N=\lfloor c/p^2\rfloor$ for a fixed $c>0$. Use the symmetric kernel
+\[
+ P((i,x),(j,y))=Q(i,j)
+   \prod_{\ell=1}^N\big(1+R^{-1}a_i a_j\xi(x_\ell)\xi(y_\ell)\big).
+\]
+It is normalized by centering. It is positive for $R>1$, since the
+only negative value of a product of two standardized bits is $-1$.
+Condition the $Q$-walk $I_0,\ldots,I_h$ on $I_0=i,I_h=j$ and set
+\[
+ t=a_i a_j\prod_{s=1}^{h-1}a_{I_s}^2,\qquad
+ W_{h,t}=\prod_{\ell=1}^N
+       \big(1+R^{-h}t\xi(x_\ell)\xi(y_\ell)\big).
+\]
+By integrating the intermediate bits, $P_h$ equals $Q_h(i,j)$
+times the conditional average of $W_{h,t}$ over these walks.
+
+Under independent endpoint laws, let $Z_R,D_R,H_R$ count coordinates
+with two, one and zero ones, respectively. As $R\to\infty$, the
+binomial law gives $Z_R\Rightarrow Z$ with $Z$ Poisson of mean $c$.
+Also $pD_R\to2c$ and $p^2H_R\to c$ in probability by the variance
+bounds for binomial variables. Thus
+\begin{align*}
+ W_{L,t}
+ &=\big(1+(1-p)t\big)^{Z_R}(1-pt)^{D_R}
+                \big(1+p^2t/(1-p)\big)^{H_R}\\
+ &\ \Rightarrow e^{-ct}(1+t)^Z .
+\end{align*}
+Replacing $t$ by $R^{L-k}t$ gives $W_{k,t}\to1$ in probability.
+These limits are joint over the finitely many walks. All fixed
+positive moments are uniformly bounded, since for $h\ge L$ and
+$p\le1/2$ we have
+\[
+ W_{h,t}\le2^{Z_R}\exp(2Np^2),\qquad
+ \E 2^{sZ_R}=\big(1+(2^s-1)p^2\big)^N\le e^{(2^s-1)c}
+ \quad(s>0).
+\]
+Consequently the mixed moments converge. With $\E_{ij}^\rho$ denoting
+the conditional average over length $L$ walks above, set
+\[
+ M_{ij}(\rho,c)=Q_L(i,j)^b\,
+   \E_Z\!\left[\left(\E_{ij}^\rho e^{-ct}(1+t)^Z\right)^b\right].
+\]
 Then
 \[
- \log t(J,P)\ge I(X;U,V)+(e-v)(a+a')-ed.
+ \lim_{R\to\infty}\int(P_k-1)P_L^b
+      =\rho^k\,\E_{i,j}\big[w_iw_j M_{ij}(\rho,c)\big],
 \]
-Here $I$ denotes mutual information and $H$ below denotes Shannon entropy, with natural logarithms.
-\end{lemma}
-\begin{proof}
-First take rational joint probabilities and let $n$ tend to infinity through multiples of a common denominator. For each word $x$ of length $n$ with empirical law $\mathcal L(X)$ take all words $u,v'$ having the prescribed empirical joint laws with $x$ on their respective sides. Keep an edge precisely when $(x,u,v')$ has empirical law $\mathcal L(X,U,V)$. Coordinate permutations preserving $x$ are transitive on each side, so this target is biregular.
+where $i,j$ are independent uniform indices.
 
-By the multinomial formula the logarithms of the two part sizes, divided by $n$, tend to $H(U\mid X),H(V\mid X)$. The corresponding limit for the edge count is $H(U,V\mid X)$. Thus the assumed inequality gives a homomorphism count with normalized logarithm at least
+For fixed $c$, $M_{ij}$ is continuous at $\rho=0$ by domination
+by a constant times $2^{bZ}$. At $\rho=0$ the intermediate indices
+are independent uniform variables, so
 \[
- v\big(H(U\mid X)+H(V\mid X)\big)-eI(U;V\mid X)-o(1).
+ \bar t_{ij}=\E_{ij}^0 t=\lambda r_i r_j,\qquad
+ \lambda=\epsilon^{2L}(\E r^2)^{L-1}.
 \]
-Sum the counts over $x$. Given the words assigned along one fixed edge, the number of possible $x$ is at most $\exp(n H(X\mid U,V)+o(n))$. Removing this multiplicity therefore adds $I(X;U,V)$ to the lower bound.
+At $Z=0$ the inner average is $1-c\bar t_{ij}+O(c^2)$, and at $Z=1$
+it is $1+\bar t_{ij}+O(c)$. The contribution from $Z\ge2$ is $O(c^2)$
+by the bound $2^{bZ}$. Hence as $c\downarrow0$,
+\[
+ M_{ij}(0,c)
+   =1+c\big((1+\bar t_{ij})^b-1-b\bar t_{ij}\big)+O(c^2).
+\]
+The quadratic form of the coefficient of $c$ on $w$ is
+\[
+ \binom bq\lambda^q\langle w,r^q\rangle^2+O(\lambda^{q+1}),
+\]
+by Taylor expansion and the orthogonality conditions. Choose
+$\epsilon$ small enough to make this negative and then $c$ small
+enough that $\E_{i,j}w_iw_j M_{ij}(0,c)<0$. The sign persists for
+small positive $\rho$, and taking $R$ large yields a strict violation.
+This construction includes $L=1$, with the empty product equal to one.
 
-Each counted assignment in $t(J,P^{\otimes n})$ has normalized log weight
-\[
- v(\E\log\mu(U)+\E\log\nu(V))+e\E\log P(U,V).
-\]
-Adding the terms and using $d=a+a'+I(U;V\mid X)-\E\log P(U,V)$ gives the result. Continuity extends it to all joint laws.
+All the examples are positive kernels. Taking tensor powers raises
+the ratio to arbitrary integer powers, completing the proof.
 \end{proof}
-
-\begin{proof}[Proof of Theorem~\ref{thm:posodd}]
-The cases $b=1,2$ follow from the even cycle moments as in Theorem~\ref{bicyclic}. Use finite strictly positive kernels. Write $L=k+2m$, put $e=k+bL$ and
-\[
- \delta=(b+1)(k-1)/2,\qquad
- c=(e+b-1)/2=b(m+1)+\delta .
-\]
-The number of vertices on each side of $F$ is $e-c$. Lemma~\ref{lem:type} applies to $F$, since Jensen under the law of density $P_k$ gives $t(F,P)\ge t(C_{k+L},P)^b\ge1$. A positive-density biregular target may be divided by its density to give such a kernel, with zero entries allowed by continuity.
-
-\emph{The tilted walk.}
-Take an alternating stationary walk $X=Y_0,Y_1,\ldots,Y_L=Y$ with transitions from $P$, multiplying its law by $P_L(X,Y)^{b-1}/t(G,P)$. Write $\mu_h$ for the reference law at step $h$. Let $A,B$ denote the relative entropies of the new marginal laws of $X,Y$ with respect to $\mu_0,\mu_L$. Set
-\[
- a_h=\E_X D(\mathcal L(Y_h\mid X)\Vert\mu_h),\qquad
- p=\E\log P_L(X,Y).
-\]
-Conditional on $X$ the tilted walk is Markov, since its change of law depends only on the final state. Write $u_h,v_h$ for the expected conditional relative entropies of the forward and reverse transitions across step $h$, always conditioning also on $X$, relative to the corresponding reference transitions. The expected conditional relative entropy of the edge against the reference edge law is therefore
-\[
- a_{h-1}+u_h=a_h+v_h .
-\]
-With $U=\sum_{h=1}^L u_h$ the chain rule gives
-\begin{equation}\label{eq:tilt}
- \log t(G,P)=(b-1)p-A-U=bp-A-a_L,\qquad a_L=p+U.
-\end{equation}
-The second expression uses the endpoint law of density $P_L^b/t(G,P)$. In particular $p\ge U/(b-1)$ since $t(G,P)\ge1$.
-
-Write $J=\{k+1,\ldots,k+m\}$ and $K=\{k+m+1,\ldots,L\}$. Use $U_J,U_K,V_K$ for the corresponding sums of $u_h,v_h$. Put $\Delta=\log t(F,P)-\log t(G,P)$.
-
-\emph{Reflection.}
-For given $X$ take the terminal variable of the short path to have the conditional law of $Y_k$. The relative entropy against the reference $k$-step endpoint law is at most $\sum_{h\le k}u_h$ in expectation, by using the first $k$ steps. For the reference $L$-step endpoint law use the first $k+m$ steps, followed by the $m$ reverse transitions in $J$ conditional on $X$. This also ends with the conditional law of $Y_k$. The expected cost is at most $\sum_{h\le k+m}u_h+\sum_{h\in J}v_h$. Both bounds are applications of marginalization from a path to its endpoint.
-
-The resulting lower bounds on $\E\log P_k(X,Y_k)$ and $\E\log P_L(X,Y_k)$ are $a_k$ minus the respective costs. Subtracting the endpoint entropy $A+a_k$ in the variational lower bound gives
-\[
- \log t(F,P)\ge b a_{k+m}-A-(b+1)\sum_{h\le k}u_h-2b U_J .
-\]
-Here $a_k-a_{k+m}=\sum_{h\in J}(v_h-u_h)$. Since $a_{k+m}=a_L-U_K+V_K$, \eqref{eq:tilt} yields
-\begin{equation}\label{eq:refl}
- \Delta\ge p-(b-1)U_J+U_K+b V_K .
-\end{equation}
-
-\emph{Averaging the conditional edge bound.}
-For $h\in K$ apply Lemma~\ref{lem:type} with the initial variable $X$ and the edge $(Y_{h-1},Y_h)$ in the prescribed order of parts. Put $d_h=D(\mathcal L(Y_h)\Vert\mu_h)$. The mutual information term is at least $a_h-d_h$. Moreover
-\[
- d_h\le B+\sum_{j>h}v_j,
-\]
-since each unconditional backward transition has expected cost at most the corresponding conditional cost by convexity, and marginalization to the earlier endpoint gives $d_{j-1}\le d_j+v_j$. Consequently
-\begin{align*}
- \log t(F,P)
- &\ge a_h-d_h+c(a_{h-1}+a_h)-e(a_h+v_h)\\
- &=b a_h-d_h-c u_h-(e-c)v_h.
-\end{align*}
-Using $a_h=a_L+\sum_{j>h}(v_j-u_j)$ in \eqref{eq:tilt} gives
-\[
- \Delta\ge p+A-B+(b+1)U
-   +\sum_{j>h}\big((b-1)v_j-bu_j\big)-c u_h-(e-c)v_h .
-\]
-Average over $h\in K$. Each $u_j$ occurs in at most $m-1$ of the negative tail sums. Discarding the positive tail sums yields
-\begin{equation}\label{eq:edgeaverage}
-\begin{split}
- \Delta\ge{}& p+A-B+(b+1)(U-U_K)\\
- &-(b-1+\delta/m)U_K
- -\big(b+(1+\delta)/m\big)V_K .
-\end{split}
-\end{equation}
-
-For $b=3$ add three times \eqref{eq:refl} to \eqref{eq:edgeaverage}. Since $4p\ge2U$,
-\[
- 4\Delta\ge A-B+6\sum_{h\le k}u_h
- +(3-\delta/m)U_K+\big(6-(1+\delta)/m\big)V_K .
-\]
-The hypothesis $7k\le3L+4$ is exactly $\delta\le3m$. The coefficients are nonnegative. Repeat with the two sides reversed and add to cancel $A-B$. The reversed tilted walk has the same endpoint density with the arguments transposed.
-
-For $b=4$ and $k=1$, add twice \eqref{eq:refl} to \eqref{eq:edgeaverage}. We have $\delta=0$ and $3p\ge U$, so
-\[
- 3\Delta\ge A-B+6u_1+(4-1/m)V_K .
-\]
-Again reverse the walk and add. For $b=3,4$ and $k$ dividing $L$, apply the result for short length one to the normalized kernel $P_k$ and odd long length $L/k$. The alternating walks then give exactly \eqref{eq:single}. 
-\emph{Geometric averaging.}
-For $b\ge3$ put $r=b/(b-2)$ and $C=b^2/(b-2)$. Number the last $m$ steps from one to $m$ and assign probabilities
-\[
- w_j=\frac{(1-b/c)^{j-1}}{\sum_{s=0}^{m-1}(1-b/c)^s},
- \qquad S_{j-1}=\sum_{s<j}w_s.
-\]
-Under \eqref{eq:geo} we have $cw_j+bS_{j-1}=b/(1-(1-b/c)^m)\le C$. Average the individual conditional edge bounds with these weights, add $r$ times \eqref{eq:refl} and use $(1+r)p\ge2U/(b-2)$. The coefficients of forward costs on the first $k$ steps are positive and those on $J$ vanish. On the $j$th step of $K$ the coefficients of the forward and reverse costs are respectively
-\[
- C-cw_j-bS_{j-1},\qquad C-(e-c)w_j+(b-1)S_{j-1}.
-\]
-Both are nonnegative since $e-c\le c$. Reversing the walk cancels $A-B$ as before. When $k=1$, the left side of \eqref{eq:geo} is $(m/(m+1))^m$, decreasing in $m$, and $(6/7)^6<2/5$. This gives $b=5$ for odd $L\ge13$ and hence for all odd integer ratios $L/k\ge13$ by the same substitution.
-
-The sharpness at $k=1,L=3$ follows from Theorem~\ref{thm:many} below.
-\end{proof}
-
-
-When a single shorter path has length greater than one, deleting it is an admissible comparison. It can already fail for five identical long paths and one shorter path. The next construction uses many copies of a chain with small endpoint masses. A walk visiting one of a fixed number of additional states has bounded density. A walk staying in its own chain can have very large density, and only the longer walks can connect the two extreme states.
-
-\begin{theorem}\label{thm:many}
-Consider odd lengths $1\le k<L$ and let $b$ be the number of paths of length $L$ in $\Theta(k,L,\ldots,L)$. If
-\[
- (b-1)(k+b-1)>bL+2,
-\]
-the ratio of the right side of \eqref{eq:single} to its left side is unbounded. For $k>1$ the bigraph therefore fails to be induced-Sidorenko. In particular $\Theta(3,5,5,5,5,5)$ fails.
-\end{theorem}
-\begin{proof}
-Choose a real number $D$ with
-\[
- \frac{bL+2}{b-1}<D<k+b-1 .
-\]
-Take $R\to\infty$ and $N=\lceil R^{D-2}\rceil$. Make $N$ disjoint copies of a path with levels $0,\ldots,L$. Set $d_0=d_L=D$ and $d_i=D-2$ for $0<i<L$. We construct a symmetric joint law using symmetric ordered masses. Each chain vertex of level $i$ should have row mass $R^{-d_i}$ before normalization. For each edge of its chain joining levels $i,j$ use mass
-\[
- \tfrac14 R^{-1-(d_i+d_j)/2}
-\]
-in each direction. Since $|d_i-d_j|\le2$, these edges consume at most half of each prescribed mass. Send the remainder to a single additional state $u_i$ shared by the whole level, putting the same mass in the reverse direction. Give $u_i$ a loop of mass one. Divide all masses by their sum, bounded above and below by positive constants independent of $R$. Write $\mu$ for the marginal law and $P$ for the density of the joint law relative to $\mu\otimes\mu$. We use the same space on both sides of the bigraph.
-
-Write $P_h=A_h+B_h$, separating walks staying in one chain from those visiting some $u_i$. For $h=k,L$ we have $B_h=O(1)$ uniformly. Indeed the portion visiting $u_i$ at a prescribed time is at most $1/\mu(u_i)$, since by reversibility the transition probability from $u_i$ to any $y$ after any number of steps is at most $\mu(y)/\mu(u_i)$. There are only boundedly many choices of time and additional state.
-
-For states $x,y$ in one chain at levels $i,j$ linked by a chain walk of length $h$,
-\[
- A_h(x,y)\asymp R^{(d_i+d_j)/2-h}.
-\]
-Each step from $i$ to $j$ has probability $\tfrac14 R^{-1+(d_i-d_j)/2}$, so the exponents telescope before division by the terminal mass. All other $A_h$ values vanish. The pairs at extreme levels of a common chain therefore give
-\[
- \int P_L^b\ \gtrsim\ N R^{-2D+b(D-L)}
- \asymp R^\gamma,\qquad \gamma=(b-1)D-bL-2>0.
-\]
-
-For the original density $\int P_kP_L^b$, the terms using only $B_L$ for the long walks are bounded, since $\int P_k=1$. By $(u+v)^b\le 2^{b-1}(u^b+v^b)$ for nonnegative summands, it suffices to estimate $\int P_k A_L^b$. The two extreme levels cannot contribute since no walk of length $k$ connects them even with the additional states. For every remaining contributing pair $d_i+d_j\le2D-2$, since $L$ is odd. Put $d=(d_i+d_j)/2$. Summing over the $N$ chains at these levels gives at most a constant times
-\[
- R^{D-2-2d+b(d-L)}(1+R^{d-k})
- \le R^{\gamma-(b-2)}+R^{\gamma+D-k-(b-1)} .
-\]
-Both exponents are strictly smaller than $\gamma$. There are only finitely many levels and the asserted ratio tends to infinity.
-\end{proof}
-
 \section{Random maps of marked trees}\label{sec:randommaps}
 
 We first give a combinatorial form of Theorem~\ref{thm:LP} in its
@@ -1513,13 +1606,15 @@ $h(x)=O(1)$. The subproduct $\int h^b$ arises by removing the short
 arm, which is allowed because $a>0$. This proves failure.
 \end{proof}
 
-
-
-
-
+\begin{corollary}\label{cor:rootall}
+For pointwise domination of all subgraphs retaining a terminal as root, the same list applies except that for $d\ge4$ all lengths must agree.
+\end{corollary}
+\begin{proof}
+All positive arguments with two or three paths, or with equal lengths, compare against every subproduct. Broken paths leave tree pieces which integrate out. To test the remaining direct edge case, take $a=0$ and $b\ge3$ in the last construction, so $x=0$ and there is no initial path. The same estimates at $x$ and $z$ apply. The comparison after removing the direct edge is now exactly $\int f h^b\ge\int h^b$, which fails. The extra-row construction of Proposition~\ref{prop:rooted} applies unchanged, since removing the edge simply drops the mark at the center.
+\end{proof}
 
 \section*{Acknowledgment}
-I asked for a search across areas for open problems with substantial prior work, for an early comparison with the strongest existing results and for independent review of new proofs. Astra, an AI assistant from OpenAI, selected the questions, developed the arguments and prepared the manuscript. A second instance of Astra checked the proofs and contributed the rooted component test, its propagation through the bridge tree, the restriction on lengths of joining paths, the entropy arguments for marked forests and trees with identified leaves, the random map criteria, the classification at theta terminals and the geometric averaging in the odd-path argument.
+I asked for a search across areas for open problems with substantial prior work, for an early comparison with the strongest existing results and for independent review of new proofs. Astra, an AI assistant from OpenAI, selected the questions, developed the arguments and prepared the manuscript. A second instance of Astra checked the proofs and contributed the rooted component test, its propagation through the bridge tree, the restriction on lengths of joining paths, the entropy arguments for marked forests and trees with identified leaves, the random map criteria, the classification at theta terminals, the stronger moment comparison that led to the spectral proof and the classification for longer weighting paths.
 
 \begin{thebibliography}{9}
 \raggedright
@@ -1534,6 +1629,11 @@ L.~N. Coregliano, Left-cut-percolation and induced-Sidorenko bigraphs,
 \emph{SIAM J. Discrete Math.} \textbf{38} (2024), 1586--1629.
 \href{https://doi.org/10.1137/22M1526794}{doi:10.1137/22M1526794}.
 Numbering follows \href{https://arxiv.org/abs/2205.14703v2}{arXiv:2205.14703v2}.
+
+\bibitem{fh}
+C.~H. FitzGerald and R.~A. Horn, On fractional Hadamard powers of positive definite matrices,
+\emph{J. Math. Anal. Appl.} \textbf{61} (1977), 633--642.
+\href{https://doi.org/10.1016/0022-247X(77)90167-6}{doi:10.1016/0022-247X(77)90167-6}.
 
 \bibitem{ggn}
 D. Garijo, A. Goodall and J. Nešetřil,
@@ -1556,6 +1656,10 @@ Chromatic invariants for finite graphs: Theme and polynomial variations,
 S. Kopparty and B. Rossman, The homomorphism domination exponent,
 \emph{European J. Combin.} \textbf{32} (2011), 1097--1114.
 \href{https://doi.org/10.1016/j.ejc.2011.03.009}{doi:10.1016/j.ejc.2011.03.009}. Theorem numbers follow \href{https://arxiv.org/abs/1004.2485}{arXiv:1004.2485}.
+
+\bibitem{mds}
+Mathematics.distributed.systems,
+\href{https://mathematics.distributed.systems/problems/open-sidorenko-graph-homomorphisms.html}{Spectral positivity, signed Muirhead majorization, cycle domination and scale-invariant quantitative forcing for even generalized theta graphs and bridge-doubled bipartite families}, online project, accessed 31 December 2026.
 
 \bibitem{left}
 Z. Nie, \href{https://ghoulrabbit.github.io/left-weak-holder-folds/}{Left weak Hölder inequalities and color-preserving folds}, preprint, version 1.0, 31 December 2026.
